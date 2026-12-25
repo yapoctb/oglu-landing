@@ -52,7 +52,7 @@ const PREVIEWS = new URL('../images/previews/', import.meta.url).href
 const IMAGES = { 'ргд-5': 'rgd5', 'рг-42': 'rg42', 'вог-17': 'vog17', 'вог-25': 'vog25', 'пфм-1с': 'pfm1s' }
 
 function specOf(stage) {
-  if (stage.dataset.detail) return { kind: 'detail', id: stage.dataset.detail }
+  if (stage.dataset.detail) return { kind: 'detail', id: stage.dataset.detail, color: stage.dataset.color }
   if (stage.dataset.kit) return { kind: 'kit', ids: stage.dataset.kit.split(',') }
   return stage.dataset.id
 }
@@ -183,7 +183,7 @@ function renderDetails() {
       ['Масса', d.petg_mass_g && `${d.petg_mass_g} г`],
     ].filter(([, v]) => v)
     return cardShell(d.id, title, d.price_rub > 0 ? money(d.price_rub) : 'Нет цены', fields,
-      d.id ? `data-detail="${d.id}"` : '', d.id ? `${PREVIEWS}${d.id}.webp` : '')
+      d.id ? `data-detail="${d.id}" data-color="${d.color || '#9aa3a8'}"` : '', d.id ? `${PREVIEWS}${d.id}.webp` : '')
   }).join('')
   panel.querySelectorAll('.model-stage').forEach(observe)
 }
