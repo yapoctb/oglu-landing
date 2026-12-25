@@ -40,10 +40,10 @@
 .order-status:empty { min-height: 0; padding: 0; background: none }
 
 /* Концентрические скругления карточек и их кнопок:
-   центр дуги карточки (24px, 24px) === центр дуги кнопки (10 + 14 = 24px) */
-.product-card { border-radius: 24px }
+   кнопка 44 px (r = 22), отступ 10 px ⇒ общий центр дуги карточки (32px, 32px) */
+.product-card { border-radius: 32px }
 .card-bottom { right: 10px; bottom: 10px }
-.card-bottom .btn { height: 28px; min-height: 28px; padding: 0 12px; border-radius: 14px; font-size: 14px; line-height: 28px }
+.card-bottom .btn { height: 44px; min-height: 44px; padding: 8px 11px; border-radius: 22px; font-size: 14px }
 
 /* Мобильная шапка: всё помещается внутри скруглений, бургер не выходит за край */
 @media (max-width:600px) {
