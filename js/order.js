@@ -43,6 +43,7 @@
     if (!body.name || !body.phone) return
     submit.disabled = true
     status.textContent = 'Отправляем…'
+    var res = null
     try {
       var r = await fetch(ENDPOINT, {
         method: 'POST',
@@ -55,7 +56,9 @@
       status.textContent = 'Заказ отправлен! Скоро свяжемся с вами.'
       form.reset()
     } catch (err) {
-      status.textContent = 'Не получилось отправить. Попробуйте ещё раз или напишите в Telegram @o83pb18.'
+      status.textContent = res.error === 'rate_limited'
+        ? 'Слишком много заявок подряд. Подождите немного и попробуйте ещё раз.'
+        : 'Не получилось отправить. Попробуйте ещё раз или напишите в Telegram @o83pb18.'
     } finally {
       submit.disabled = false
     }
