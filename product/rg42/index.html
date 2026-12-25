@@ -67,11 +67,32 @@
         <div><dt>Масса</dt><dd data-field="mass">77.56 г</dd></div>
         <div><dt>Осталось</dt><dd data-field="stock">2 шт</dd></div>
       </dl>
+      <button class="btn primary wide" type="button" data-order data-item="РГ-42">Заказать</button>
       <a class="btn primary wide" data-buy data-shop href="../../catalog.html">Добавить и перейти в корзину</a>
       <p class="hint">Оформить можно без регистрации. <a href="../../contacts.html">Контакты</a></p>
     </section>
   </div>
 </main>
+<div class="order-modal" id="order-modal" hidden>
+  <div class="order-backdrop" data-order-close></div>
+  <div class="panel order-box" role="dialog" aria-modal="true" aria-labelledby="order-title">
+    <div class="order-head"><h2 id="order-title">Заказать изделие</h2><button class="round" type="button" data-order-close aria-label="Закрыть">✕</button></div>
+    <form id="order-form" class="order-form">
+      <label>Имя<input name="name" required autocomplete="name" placeholder="Как к вам обращаться"></label>
+      <label>Телефон<input name="phone" required autocomplete="tel" placeholder="+7 900 000-00-00"></label>
+      <label>Изделие<select name="item">
+        <option value="РГД-5">РГД-5</option><option value="РГ-42">РГ-42</option>
+        <option value="ВОГ-17">ВОГ-17</option><option value="ВОГ-25">ВОГ-25</option>
+        <option value="ПФМ-1с">ПФМ-1с</option><option value="Другое / несколько">Другое / несколько</option>
+      </select></label>
+      <label>Комментарий<textarea name="comment" rows="2" placeholder="Необязательно"></textarea></label>
+      <input class="order-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn primary wide" type="submit">Отправить заказ</button>
+      <p class="hint order-status" role="status"></p>
+    </form>
+  </div>
+</div>
+<script src="../../js/order.js"></script>
 <footer class="site-footer"><div class="wrap">
   <p>ОГЛУШАЮЩИЙ ВЗРЫВ · изделия для страйкбола</p>
   <nav aria-label="Внизу страницы">

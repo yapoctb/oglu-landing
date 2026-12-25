@@ -25,3 +25,15 @@
 }
 .brand span { margin-left:16px }
 @media (max-width:600px) { .brand span { margin-left:14px } }
+/* Модальное окно заказа */
+.order-modal { position:fixed; inset:0; z-index:60; display:grid; place-items:center; padding:16px }
+.order-backdrop { position:absolute; inset:0; background:rgb(0 0 0 / .6); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px) }
+.order-box { position:relative; width:min(420px,100%); max-height:calc(100vh - 32px); overflow:auto; padding:24px; border-radius:24px }
+.order-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:20px }
+.order-head .round { width:40px; height:40px; flex:none }
+.order-form { display:grid; gap:14px }
+.order-form label { display:grid; gap:6px; color:var(--muted); font-size:14px; font-weight:600 }
+.order-form input, .order-form select, .order-form textarea { width:100%; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); padding:10px 12px; min-height:44px; font:inherit }
+.order-form textarea { resize:vertical }
+.order-hp { position:absolute; left:-9999px; width:1px; height:1px; opacity:0 }
+.order-status { min-height:20px; color:var(--muted) }
