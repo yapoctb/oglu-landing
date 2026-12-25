@@ -165,7 +165,7 @@ function cardShell(id, title, price, fields, specAttrs, preview) {
     <div class="card-bottom">
       <div class="card-price">${price}</div>
       <button class="btn quiet" type="button" data-more aria-expanded="false" aria-label="Подробнее: ${title}">Подробнее</button>
-      <a class="btn primary" data-shop href="${SHOP_URL}">В корзину</a>
+      <button class="btn primary" type="button" data-add="${id}" data-add-name="${title}">В корзину</button>
     </div>
   </article>`
 }
@@ -223,6 +223,7 @@ loadShopData().then(({ products, details, sets, source }) => {
   window.__shopData = { products, details, sets }
   applyProducts(products)
   window.__shopSource = source
+  window.dispatchEvent(new CustomEvent('shop:ready', { detail: { products } }))
   const active = document.querySelector('[data-tab][aria-pressed="true"]')?.dataset.tab
   if (active === 'details') renderDetails()
   if (active === 'sets') renderSets()

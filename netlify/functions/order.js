@@ -30,11 +30,12 @@ exports.handler = async (event) => {
   const phone = String(data.phone || '').trim().slice(0, 40)
   const item = String(data.item || '').trim().slice(0, 120)
   const comment = String(data.comment || '').trim().slice(0, 400)
+  const items = String(data.items || '').trim().slice(0, 800)
   if (!name || !phone) return reply({ ok: false, error: 'fields' }, 400)
 
   const text = [
     '🛒 Новый заказ с сайта',
-    `Изделие: ${item || 'не указано'}`,
+    items ? `Состав: ${items}` : `Изделие: ${item || 'не указано'}`,
     `Имя: ${name}`,
     `Телефон: ${phone}`,
     comment ? `Комментарий: ${comment}` : '',

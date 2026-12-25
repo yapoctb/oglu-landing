@@ -7,9 +7,17 @@
   var status = modal.querySelector('.order-status')
   var submit = form.querySelector('[type=submit]')
   var select = form.querySelector('[name=item]')
+  var itemsField = form.querySelector('[name=items]')
 
-  function open(item) {
-    if (item && select) {
+  function open(item, fromCart) {
+    if (fromCart && window.OgluCart) {
+      var lines = window.OgluCart.linesText()
+      if (lines) {
+        if (itemsField) itemsField.value = lines + ' — итого ' + window.OgluCart.money(window.OgluCart.total())
+        if (select) select.value = lines
+      } else if (itemsField) itemsField.value = ''
+    } else if (itemsField) itemsField.value = ''
+    if (item && select && !fromCart) {
       var found = [...select.options].find(function (o) { return o.value.toLowerCase() === item.toLowerCase() })
       select.value = found ? found.value : 'Другое / несколько'
     }
@@ -21,8 +29,12 @@
   function close() { modal.hidden = true }
 
   document.addEventListener('click', function (e) {
-    var btn = e.target.closest('[data-order]')
-    if (btn) { e.preventDefault(); open(btn.dataset.item); return }
+    var btn = e.target.closest('[data-order], [data-order-checkout]')
+    if (btn) {
+      e.preventDefault()
+      open(btn.dataset.item, btn.hasAttribute('data-order-checkout'))
+      return
+    }
     if (e.target.closest('[data-order-close]')) close()
   })
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close() })
@@ -41,6 +53,7 @@
       })
       var res = await r.json()
       if (!r.ok || !res.ok) throw new Error('Не удалось отправить заказ')
+      if (body.items && window.OgluCart) window.OgluCart.clear()
       status.textContent = 'Заказ отправлен! Скоро свяжемся с вами.'
       form.reset()
     } catch (err) {

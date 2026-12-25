@@ -22,6 +22,7 @@
     { "imports": { "three": "./js/three.module.js", "three/addons/": "./js/addons/" } }
   </script>
   <script src="js/telegram.js"></script>
+  <script src="js/cart.js"></script>
   <script>
     (function () {
       var saved = localStorage.getItem('site-theme')
@@ -37,7 +38,7 @@
     <div class="header-actions">
       <button class="round theme-toggle" type="button" aria-label="Переключить тему">☾</button>
       <a class="login-link ready" data-shop href="catalog.html" aria-label="Войти"><span>Войти</span></a>
-      <a class="cart-link" data-shop href="catalog.html" aria-label="Корзина, товаров: 0"><span>Корзина</span><b class="cart-badge">0</b></a>
+      <a class="cart-link" href="/cart.html" aria-label="Корзина, товаров: 0"><span>Корзина</span><b class="cart-badge">0</b></a>
       <button class="round menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu">☰</button>
     </div>
   </div>
@@ -74,7 +75,7 @@
   <div class="card-bottom">
     <div class="card-price" data-field="price">305 ₽</div>
     <button class="btn quiet" type="button" data-more aria-expanded="false" aria-label="Подробнее: РГД-5">Подробнее</button>
-    <a class="btn primary" data-shop href="catalog.html">В корзину</a>
+    <button class="btn primary" type="button" data-add="ргд-5">В корзину</button>
   </div>
 </article>
 <article class="product-card" style="--letters:5" data-product="рг-42">
@@ -90,7 +91,7 @@
   <div class="card-bottom">
     <div class="card-price" data-field="price">405 ₽</div>
     <button class="btn quiet" type="button" data-more aria-expanded="false" aria-label="Подробнее: РГ-42">Подробнее</button>
-    <a class="btn primary" data-shop href="catalog.html">В корзину</a>
+    <button class="btn primary" type="button" data-add="рг-42">В корзину</button>
   </div>
 </article>
 <article class="product-card" style="--letters:6" data-product="вог-17">
@@ -106,7 +107,7 @@
   <div class="card-bottom">
     <div class="card-price" data-field="price">250 ₽</div>
     <button class="btn quiet" type="button" data-more aria-expanded="false" aria-label="Подробнее: ВОГ-17">Подробнее</button>
-    <a class="btn primary" data-shop href="catalog.html">В корзину</a>
+    <button class="btn primary" type="button" data-add="вог-17">В корзину</button>
   </div>
 </article>
 <article class="product-card" style="--letters:6" data-product="вог-25">
@@ -122,7 +123,7 @@
   <div class="card-bottom">
     <div class="card-price" data-field="price">290 ₽</div>
     <button class="btn quiet" type="button" data-more aria-expanded="false" aria-label="Подробнее: ВОГ-25">Подробнее</button>
-    <a class="btn primary" data-shop href="catalog.html">В корзину</a>
+    <button class="btn primary" type="button" data-add="вог-25">В корзину</button>
   </div>
 </article>
 <article class="product-card" style="--letters:6" data-product="пфм-1с">
@@ -138,7 +139,7 @@
   <div class="card-bottom">
     <div class="card-price" data-field="price">375 ₽</div>
     <button class="btn quiet" type="button" data-more aria-expanded="false" aria-label="Подробнее: ПФМ-1С">Подробнее</button>
-    <a class="btn primary" data-shop href="catalog.html">В корзину</a>
+    <button class="btn primary" type="button" data-add="пфм-1с">В корзину</button>
   </div>
 </article>
     </div>
@@ -166,6 +167,7 @@
       </select></label>
       <label>Комментарий<textarea name="comment" rows="2" placeholder="Необязательно"></textarea></label>
       <input class="order-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="items">
       <button class="btn primary wide" type="submit">Отправить заказ</button>
       <p class="hint order-status" role="status"></p>
     </form>

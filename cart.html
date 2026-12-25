@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Корзина — ОГЛУШАЮЩИЙ ВЗРЫВ</title>
+  <meta name="description" content="Разборные 3D-печатные изделия для страйкбола. Посмотрите в 3D, разберите по деталям и закажите.">
+  <meta name="theme-color" content="#e9ede6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#080b08" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ОГЛУШАЮЩИЙ ВЗРЫВ">
+  <meta property="og:title" content="Корзина — ОГЛУШАЮЩИЙ ВЗРЫВ">
+  <meta property="og:description" content="Разборные 3D-печатные изделия. Посмотрите в 3D, разберите по деталям и закажите.">
+  <meta property="og:image" content="https://example.com/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="preload" href="fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/landing-extra.css">
+  <script type="importmap">
+    { "imports": { "three": "./js/three.module.js", "three/addons/": "./js/addons/" } }
+  </script>
+  <script src="js/telegram.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    (function () {
+      var saved = localStorage.getItem('site-theme')
+      if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.dataset.theme = 'dark'
+    })()
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="ОГЛУШАЮЩИЙ ВЗРЫВ, на главную"><img src="images/logo.png" width="42" height="42" alt=""><span>ОГЛУШАЮЩИЙ<br>ВЗРЫВ</span></a>
+    <nav class="site-nav" aria-label="Разделы"><a href="catalog.html" aria-current="page">Каталог</a><a href="index.html">Главная</a><a href="contacts.html">Контакты</a></nav>
+    <div class="header-actions">
+      <button class="round theme-toggle" type="button" aria-label="Переключить тему">☾</button>
+      <a class="login-link ready" data-shop href="catalog.html" aria-label="Войти"><span>Войти</span></a>
+      <a class="cart-link" href="/cart.html" aria-label="Корзина, товаров: 0"><span>Корзина</span><b class="cart-badge">0</b></a>
+      <button class="round menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu">☰</button>
+    </div>
+  </div>
+  <nav class="site-menu" id="menu" aria-label="Разделы" hidden><a href="catalog.html" aria-current="page">Каталог</a><a href="index.html">Главная</a><a href="contacts.html">Контакты</a><a data-shop href="catalog.html">Где мой заказ</a></nav>
+</header>
+<main class="wrap page" tabindex="-1">
+  <div class="section-head"><h1>Корзина</h1><p data-cart-count></p></div>
+  <div class="state" id="cart-empty"><p>Корзина пока пуста. Выберите изделие в каталоге.</p><a class="btn primary" href="catalog.html">Открыть каталог</a></div>
+  <div class="columns" id="cart-body" hidden>
+    <ul class="cart-list" id="cart-list"></ul>
+    <div class="side"><div class="panel">
+      <div class="cart-sum"><span>Итого</span><strong id="cart-total">0 ₽</strong></div>
+      <p class="hint" style="margin:12px 0">Оплата при получении, регистрация не нужна.</p>
+      <button class="btn primary wide" type="button" data-order-checkout>Оформить заказ</button>
+      <button class="btn quiet wide" type="button" data-cart-clear style="margin-top:8px">Очистить корзину</button>
+    </div></div>
+  </div>
+</main>
+<div class="order-modal" id="order-modal" hidden>
+  <div class="order-backdrop" data-order-close></div>
+  <div class="panel order-box" role="dialog" aria-modal="true" aria-labelledby="order-title">
+    <div class="order-head"><h2 id="order-title">Заказать изделие</h2><button class="round" type="button" data-order-close aria-label="Закрыть">✕</button></div>
+    <form id="order-form" class="order-form">
+      <label>Имя<input name="name" required autocomplete="name" placeholder="Как к вам обращаться"></label>
+      <label>Телефон<input name="phone" required autocomplete="tel" placeholder="+7 900 000-00-00"></label>
+      <label>Изделие<select name="item">
+        <option value="РГД-5">РГД-5</option><option value="РГ-42">РГ-42</option>
+        <option value="ВОГ-17">ВОГ-17</option><option value="ВОГ-25">ВОГ-25</option>
+        <option value="ПФМ-1с">ПФМ-1с</option><option value="Другое / несколько">Другое / несколько</option>
+      </select></label>
+      <label>Комментарий<textarea name="comment" rows="2" placeholder="Необязательно"></textarea></label>
+      <input class="order-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="items">
+      <button class="btn primary wide" type="submit">Отправить заказ</button>
+      <p class="hint order-status" role="status"></p>
+    </form>
+  </div>
+</div>
+<script src="js/order.js"></script>
+<footer class="site-footer"><div class="wrap">
+  <p>ОГЛУШАЮЩИЙ ВЗРЫВ · изделия для страйкбола</p>
+  <nav aria-label="Внизу страницы">
+    <a data-shop href="catalog.html">Каталог</a><a data-shop href="catalog.html">Где мой заказ</a><a href="contacts.html">Контакты</a><a href="privacy.html">Обработка данных</a>
+  </nav>
+</div></footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

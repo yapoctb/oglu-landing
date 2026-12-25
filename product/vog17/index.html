@@ -22,6 +22,7 @@
     { "imports": { "three": "../../js/three.module.js", "three/addons/": "../../js/addons/" } }
   </script>
   <script src="../../js/telegram.js"></script>
+  <script src="../../js/cart.js"></script>
   <script>
     (function () {
       var saved = localStorage.getItem('site-theme')
@@ -37,7 +38,7 @@
     <div class="header-actions">
       <button class="round theme-toggle" type="button" aria-label="Переключить тему">☾</button>
       <a class="login-link ready" data-shop href="../../catalog.html" aria-label="Войти"><span>Войти</span></a>
-      <a class="cart-link" data-shop href="../../catalog.html" aria-label="Корзина, товаров: 0"><span>Корзина</span><b class="cart-badge">0</b></a>
+      <a class="cart-link" href="/cart.html" aria-label="Корзина, товаров: 0"><span>Корзина</span><b class="cart-badge">0</b></a>
       <button class="round menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu">☰</button>
     </div>
   </div>
@@ -68,7 +69,7 @@
         <div><dt>Осталось</dt><dd data-field="stock">4 шт</dd></div>
       </dl>
       <button class="btn primary wide" type="button" data-order data-item="ВОГ-17">Заказать</button>
-      <a class="btn primary wide" data-buy data-shop href="../../catalog.html">Добавить и перейти в корзину</a>
+      <button class="btn primary wide" type="button" data-add-buy="вог-17">Добавить и перейти в корзину</button>
       <p class="hint">Оформить можно без регистрации. <a href="../../contacts.html">Контакты</a></p>
     </section>
   </div>
@@ -87,6 +88,7 @@
       </select></label>
       <label>Комментарий<textarea name="comment" rows="2" placeholder="Необязательно"></textarea></label>
       <input class="order-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="items">
       <button class="btn primary wide" type="submit">Отправить заказ</button>
       <p class="hint order-status" role="status"></p>
     </form>
