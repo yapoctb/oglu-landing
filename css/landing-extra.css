@@ -36,7 +36,8 @@
 .order-form input, .order-form select, .order-form textarea { width:100%; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); padding:10px 12px; min-height:44px; font:inherit }
 .order-form textarea { resize:vertical }
 .order-hp { position:absolute; left:-9999px; width:1px; height:1px; opacity:0 }
-.order-status { min-height:20px; color:var(--muted) }
+.order-status { min-height: 20px; background: var(--surface); color: var(--muted) }
+.order-status:empty { min-height: 0; padding: 0; background: none }
 
 /* Концентрические скругления карточек и их кнопок:
    центр дуги карточки (24px, 24px) === центр дуги кнопки (10 + 14 = 24px) */
