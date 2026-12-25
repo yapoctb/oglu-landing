@@ -21,6 +21,14 @@
 
 Для превью в Telegram замените `https://example.com/images/share.jpg` в `<meta property="og:image">` на свой домен (JS на странице подставляет `location.origin` автоматически, но мессенджеры читают мета без JS). В `sitemap.xml` тоже замените `example.com`.
 
+## Заказы с сайта в Telegram
+
+- Форма «Заказать» (модальное окно) на главной, страницах изделий и в контактах: `js/order.js`.
+- Приёмник: **Netlify Function** `netlify/functions/order.js` на `https://oglu-order-api.netlify.app/.netlify/functions/order` (бесплатно, без твоего ПК, доступно из РФ).
+- Токен бота хранится в переменной окружения `BOT_TOKEN` проекта Netlify (`oglu-order-api`), не в коде сайта. Заказы уходят в личку `518750170`.
+- Для повторной заливки функции: `npx netlify-cli deploy --prod --no-build --dir=netlify/publish --functions=netlify/functions`.
+- Cloudflare Worker `worker/` больше не используется (Cloudflare-прокси недоступен из РФ) — оставлен как неактивный запасной вариант.
+
 ## Просмотр и публикация
 
 ### Заливка в Яндекс Cloud (Object Storage, 0 ₽)

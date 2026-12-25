@@ -1,3 +1,6 @@
 .deploy.env
 .bot.env
 .wrangler/
+
+# Local Netlify folder
+.netlify
