@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ОГЛУШАЮЩИЙ ВЗРЫВ — изделия для страйкбола</title>
+  <meta name="description" content="Разборные 3D-печатные изделия для страйкбола. Посмотрите в 3D, разберите по деталям и закажите.">
+  <meta name="theme-color" content="#e9ede6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#080b08" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ОГЛУШАЮЩИЙ ВЗРЫВ">
+  <meta property="og:title" content="ОГЛУШАЮЩИЙ ВЗРЫВ — изделия для страйкбола">
+  <meta property="og:description" content="Разборные 3D-печатные изделия. Посмотрите в 3D, разберите по деталям и закажите.">
+  <meta property="og:image" content="https://example.com/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="preload" href="fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/landing-extra.css">
+  <script type="importmap">
+    { "imports": { "three": "./js/three.module.js", "three/addons/": "./js/addons/" } }
+  </script>
+  <script src="js/telegram.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    (function () {
+      var saved = localStorage.getItem('site-theme')
+      if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.dataset.theme = 'dark'
+    })()
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="ОГЛУШАЮЩИЙ ВЗРЫВ, на главную"><img src="images/logo.png" width="42" height="42" alt=""><span>ОГЛУШАЮЩИЙ<br>ВЗРЫВ</span></a>
+    <nav class="site-nav" aria-label="Разделы"><a href="index.html">Каталог</a><a href="/vizitka.html" aria-current="page">Визитка</a><a href="contacts.html">Контакты</a></nav>
+    <div class="header-actions">
+      <button class="round theme-toggle" type="button" aria-label="Переключить тему">☾</button>
+      <a class="login-link ready" data-shop href="catalog.html" aria-label="Войти"><span>Войти</span></a>
+      <a class="cart-link" href="/cart.html" aria-label="Корзина, товаров: 0"><span>Корзина</span><b class="cart-badge">0</b></a>
+      <button class="round menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu">☰</button>
+    </div>
+  </div>
+  <nav class="site-menu" id="menu" aria-label="Разделы" hidden><a href="index.html">Каталог</a><a href="/vizitka.html" aria-current="page">Визитка</a><a href="contacts.html">Контакты</a><a data-shop href="catalog.html">Где мой заказ</a></nav>
+</header>
+<main tabindex="-1">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">Страйкбол · изделия</p>
+      <h1>Снаряжение,<br><span>которое собирается</span></h1>
+      <p class="lead">Изделия с наших постеров. Каждое можно посмотреть в 3D, разобрать по деталям и заказать.</p>
+      <div class="actions"><button class="btn primary" type="button" data-order>Заказать</button><a class="btn ghost" href="#products">Смотреть изделия</a><a class="btn ghost" data-shop href="catalog.html">Открыть каталог →</a></div>
+    </div>
+    <div class="hero-model">
+      <div class="model-stage" id="hero-stage" data-hero data-id="ргд-5" data-hover=".hero">
+        <img class="model" src="images/previews/rgd5.webp" alt="">
+        <canvas class="model model-wait" aria-label="РГД-5 в 3D" role="img"></canvas>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section" id="products">
+    <div class="section-head"><h2>Изделия</h2><p>5 изделий</p></div>
+    <div class="product-grid">
+<article class="product-card" style="--letters:5" data-product="ргд-5">
+  <div class="card-view">
+    <div class="model-stage" data-id="ргд-5" data-hover=".product-card">
+      <img class="model" src="images/previews/rgd5.webp" alt="" loading="lazy">
+      <canvas class="model model-drag model-wait" aria-hidden="true"></canvas>
+    </div>
+    <button class="btn quiet card-explode" type="button" data-explode aria-pressed="false">Разобрать</button>
+  </div>
+  <h3 class="card-title"><a href="product/rgd5/">РГД-5</a></h3>
+  <div class="card-more" hidden><div><dt>Наличие</dt><dd data-field="stock">1 шт</dd></div><div><dt>Размер</dt><dd data-field="size">67.3 × 67.3 × 107.2 мм</dd></div><div><dt>Масса</dt><dd data-field="mass">56.85 г</dd></div><div><dt>Описание</dt><dd data-field="description">Многоразовая перезаряжаемая акустическая граната. Разборная, многие детали подходят к другим изделиям.</dd></div></div>
+  <div class="card-bottom">
+    <div class="card-price" data-field="price">305 ₽</div>
+    <button class="btn quiet" type="button" data-more aria-expanded="false" aria-label="Подробнее: РГД-5">Подробнее</button>
+    <button class="btn primary" type="button" data-add="ргд-5">В корзину</button>
+  </div>
+</article>
+<article class="product-card" style="--letters:5" data-product="рг-42">
+  <div class="card-view">
+    <div class="model-stage" data-id="рг-42" data-hover=".product-card">
+      <img class="model" src="images/previews/rg42.webp" alt="" loading="lazy">
+      <canvas class="model model-drag model-wait" aria-hidden="true"></canvas>
+    </div>
+    <button class="btn quiet card-explode" type="button" data-explode aria-pressed="false">Разобрать</button>
+  </div>
+  <h3 class="card-title"><a href="product/rg42/">РГ-42</a></h3>
+  <div class="card-more" hidden><div><dt>Наличие</dt><dd data-field="stock">2 шт</dd></div><div><dt>Размер</dt><dd data-field="size">60.6 × 60.7 × 118.9 мм</dd></div><div><dt>Масса</dt><dd data-field="mass">77.56 г</dd></div><div><dt>Описание</dt><dd data-field="description">Многоразовая перезаряжаемая акустическая граната. Разборная, многие детали подходят к другим изделиям.</dd></div></div>
+  <div class="card-bottom">
+    <div class="card-price" data-field="price">405 ₽</div>
+    <button class="btn quiet" type="button" data-more aria-expanded="false" aria-label="Подробнее: РГ-42">Подробнее</button>
+    <button class="btn primary" type="button" data-add="рг-42">В корзину</button>
+  </div>
+</article>
+<article class="product-card" style="--letters:6" data-product="вог-17">
+  <div class="card-view">
+    <div class="model-stage" data-id="вог-17" data-hover=".product-card">
+      <img class="model" src="images/previews/vog17.webp" alt="" loading="lazy">
+      <canvas class="model model-drag model-wait" aria-hidden="true"></canvas>
+    </div>
+    <button class="btn quiet card-explode" type="button" data-explode aria-pressed="false">Разобрать</button>
+  </div>
+  <h3 class="card-title"><a href="product/vog17/">ВОГ-17</a></h3>
+  <div class="card-more" hidden><div><dt>Наличие</dt><dd data-field="stock">4 шт</dd></div><div><dt>Размер</dt><dd data-field="size">52.6 × 60.7 × 105.4 мм</dd></div><div><dt>Масса</dt><dd data-field="mass">45.35 г</dd></div><div><dt>Описание</dt><dd data-field="description">Многоразовая перезаряжаемая акустическая граната. Разборная, многие детали подходят к другим изделиям.</dd></div></div>
+  <div class="card-bottom">
+    <div class="card-price" data-field="price">250 ₽</div>
+    <button class="btn quiet" type="button" data-more aria-expanded="false" aria-label="Подробнее: ВОГ-17">Подробнее</button>
+    <button class="btn primary" type="button" data-add="вог-17">В корзину</button>
+  </div>
+</article>
+<article class="product-card" style="--letters:6" data-product="вог-25">
+  <div class="card-view">
+    <div class="model-stage" data-id="вог-25" data-hover=".product-card">
+      <img class="model" src="images/previews/vog25.webp" alt="" loading="lazy">
+      <canvas class="model model-drag model-wait" aria-hidden="true"></canvas>
+    </div>
+    <button class="btn quiet card-explode" type="button" data-explode aria-pressed="false">Разобрать</button>
+  </div>
+  <h3 class="card-title"><a href="product/vog25/">ВОГ-25</a></h3>
+  <div class="card-more" hidden><div><dt>Наличие</dt><dd data-field="stock">3 шт</dd></div><div><dt>Размер</dt><dd data-field="size">54.3 × 60.7 × 106.2 мм</dd></div><div><dt>Масса</dt><dd data-field="mass">53.3 г</dd></div><div><dt>Описание</dt><dd data-field="description">Многоразовая перезаряжаемая акустическая граната. Разборная, многие детали подходят к другим изделиям.</dd></div></div>
+  <div class="card-bottom">
+    <div class="card-price" data-field="price">290 ₽</div>
+    <button class="btn quiet" type="button" data-more aria-expanded="false" aria-label="Подробнее: ВОГ-25">Подробнее</button>
+    <button class="btn primary" type="button" data-add="вог-25">В корзину</button>
+  </div>
+</article>
+<article class="product-card" style="--letters:6" data-product="пфм-1с">
+  <div class="card-view">
+    <div class="model-stage" data-id="пфм-1с" data-hover=".product-card">
+      <img class="model" src="images/previews/pfm1s.webp" alt="" loading="lazy">
+      <canvas class="model model-drag model-wait" aria-hidden="true"></canvas>
+    </div>
+    <button class="btn quiet card-explode" type="button" data-explode aria-pressed="false">Разобрать</button>
+  </div>
+  <h3 class="card-title"><a href="product/pfm1s/">ПФМ-1С</a></h3>
+  <div class="card-more" hidden><div><dt>Наличие</dt><dd data-field="stock">5 шт</dd></div><div><dt>Размер</dt><dd data-field="size">21.7 × 123.3 × 66.2 мм</dd></div><div><dt>Масса</dt><dd data-field="mass">72.44 г</dd></div><div><dt>Описание</dt><dd data-field="description">Многоразовая перезаряжаемая акустическая мина нажимного действия, работает на пистонах. Разборная, многие детали подходят к другим изделиям.</dd></div></div>
+  <div class="card-bottom">
+    <div class="card-price" data-field="price">375 ₽</div>
+    <button class="btn quiet" type="button" data-more aria-expanded="false" aria-label="Подробнее: ПФМ-1С">Подробнее</button>
+    <button class="btn primary" type="button" data-add="пфм-1с">В корзину</button>
+  </div>
+</article>
+    </div>
+  </section>
+  <section class="wrap section">
+    <div class="section-head"><h2>Как заказать</h2></div>
+    <ol class="steps">
+      <li class="panel"><h3>Выберите</h3><p>Покрутите изделие в 3D, разберите его на части и добавьте в корзину. Отдельные детали и наборы тоже продаются.</p></li>
+      <li class="panel"><h3>Оформите</h3><p>Хватит имени и телефона, регистрация не нужна. Платить на сайте не придётся.</p></li>
+      <li class="panel"><h3>Договоримся</h3><p>Мы свяжемся с вами, подтвердим заказ и договоримся о получении. Оплата переводом на карту.</p></li>
+    </ol>
+  </section>
+</main>
+<div class="order-modal" id="order-modal" hidden>
+  <div class="order-backdrop" data-order-close></div>
+  <div class="panel order-box" role="dialog" aria-modal="true" aria-labelledby="order-title">
+    <div class="order-head"><h2 id="order-title">Заказать изделие</h2><button class="round" type="button" data-order-close aria-label="Закрыть">✕</button></div>
+    <form id="order-form" class="order-form">
+      <label>Имя<input name="name" required autocomplete="name" placeholder="Как к вам обращаться"></label>
+      <label>Телефон<input name="phone" required autocomplete="tel" placeholder="+7 900 000-00-00"></label>
+      <label>Комментарий<textarea name="comment" rows="2" placeholder="Необязательно"></textarea></label>
+      <input class="order-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="item">
+      <input type="hidden" name="items">
+      <button class="btn primary wide" type="submit">Отправить заказ</button>
+      <p class="hint order-status" role="status"></p>
+    </form>
+  </div>
+</div>
+<script src="js/order.js"></script>
+<footer class="site-footer"><div class="wrap">
+  <p>ОГЛУШАЮЩИЙ ВЗРЫВ · изделия для страйкбола</p>
+  <nav aria-label="Внизу страницы">
+    <a data-shop href="index.html">Каталог</a><a href="/vizitka.html">Визитка</a><a data-shop href="catalog.html">Где мой заказ</a><a href="contacts.html">Контакты</a><a href="privacy.html">Обработка данных</a>
+  </nav>
+</div></footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
