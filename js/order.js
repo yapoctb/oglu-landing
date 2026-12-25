@@ -6,20 +6,18 @@
   if (!modal || !form) return
   var status = modal.querySelector('.order-status')
   var submit = form.querySelector('[type=submit]')
-  var select = form.querySelector('[name=item]')
+  var itemField = form.querySelector('[name=item]')
   var itemsField = form.querySelector('[name=items]')
 
   function open(item, fromCart) {
     if (fromCart && window.OgluCart) {
       var lines = window.OgluCart.linesText()
-      if (lines) {
-        if (itemsField) itemsField.value = lines + ' — итого ' + window.OgluCart.money(window.OgluCart.total())
-        if (select) select.value = lines
-      } else if (itemsField) itemsField.value = ''
-    } else if (itemsField) itemsField.value = ''
-    if (item && select && !fromCart) {
-      var found = [...select.options].find(function (o) { return o.value.toLowerCase() === item.toLowerCase() })
-      select.value = found ? found.value : 'Другое / несколько'
+      if (lines && itemsField) itemsField.value = lines + ' — итого ' + window.OgluCart.money(window.OgluCart.total())
+      else if (itemsField) itemsField.value = ''
+      if (itemField) itemField.value = lines ? 'Из корзины' : ''
+    } else {
+      if (itemsField) itemsField.value = ''
+      if (itemField) itemField.value = item || ''
     }
     status.textContent = ''
     modal.hidden = false

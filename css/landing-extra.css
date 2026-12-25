@@ -37,3 +37,9 @@
 .order-form textarea { resize:vertical }
 .order-hp { position:absolute; left:-9999px; width:1px; height:1px; opacity:0 }
 .order-status { min-height:20px; color:var(--muted) }
+
+/* Концентрические скругления карточек и их кнопок:
+   центр дуги карточки (24px, 24px) === центр дуги кнопки (10 + 14 = 24px) */
+.product-card { border-radius: 24px }
+.card-bottom { right: 10px; bottom: 10px }
+.card-bottom .btn { height: 28px; min-height: 28px; padding: 0 12px; border-radius: 14px; font-size: 14px; line-height: 28px }

@@ -145,13 +145,9 @@
     <form id="order-form" class="order-form">
       <label>Имя<input name="name" required autocomplete="name" placeholder="Как к вам обращаться"></label>
       <label>Телефон<input name="phone" required autocomplete="tel" placeholder="+7 900 000-00-00"></label>
-      <label>Изделие<select name="item">
-        <option value="РГД-5">РГД-5</option><option value="РГ-42">РГ-42</option>
-        <option value="ВОГ-17">ВОГ-17</option><option value="ВОГ-25">ВОГ-25</option>
-        <option value="ПФМ-1с">ПФМ-1с</option><option value="Другое / несколько">Другое / несколько</option>
-      </select></label>
       <label>Комментарий<textarea name="comment" rows="2" placeholder="Необязательно"></textarea></label>
       <input class="order-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="item">
       <input type="hidden" name="items">
       <button class="btn primary wide" type="submit">Отправить заказ</button>
       <p class="hint order-status" role="status"></p>
