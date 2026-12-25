@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>РГ-42 — ОГЛУШАЮЩИЙ ВЗРЫВ</title>
+  <meta name="description" content="Разборные 3D-печатные изделия для страйкбола. Посмотрите в 3D, разберите по деталям и закажите.">
+  <meta name="theme-color" content="#e9ede6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#080b08" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ОГЛУШАЮЩИЙ ВЗРЫВ">
+  <meta property="og:title" content="РГ-42 — ОГЛУШАЮЩИЙ ВЗРЫВ">
+  <meta property="og:description" content="Разборные 3D-печатные изделия. Посмотрите в 3D, разберите по деталям и закажите.">
+  <meta property="og:image" content="https://example.com/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="preload" href="../../fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/app.css">
+  <link rel="stylesheet" href="../../css/landing-extra.css">
+  <script type="importmap">
+    { "imports": { "three": "../../js/three.module.js", "three/addons/": "../../js/addons/" } }
+  </script>
+  <script>
+    (function () {
+      var saved = localStorage.getItem('site-theme')
+      if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.dataset.theme = 'dark'
+    })()
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../index.html" aria-label="ОГЛУШАЮЩИЙ ВЗРЫВ, на главную"><img src="../../images/logo.png" width="42" height="42" alt=""><span>ОГЛУШАЮЩИЙ<br>ВЗРЫВ</span></a>
+    <nav class="site-nav" aria-label="Разделы"><a href="../../catalog.html" aria-current="page">Каталог</a><a href="../../index.html">Главная</a><a href="../../contacts.html">Контакты</a></nav>
+    <div class="header-actions">
+      <button class="round theme-toggle" type="button" aria-label="Переключить тему">☾</button>
+      <a class="login-link ready" data-shop href="../../catalog.html" aria-label="Войти"><span>Войти</span></a>
+      <a class="cart-link" data-shop href="../../catalog.html" aria-label="Корзина, товаров: 0"><span>Корзина</span><b class="cart-badge">0</b></a>
+      <button class="round menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu">☰</button>
+    </div>
+  </div>
+  <nav class="site-menu" id="menu" aria-label="Разделы" hidden><a href="../../catalog.html" aria-current="page">Каталог</a><a href="../../index.html">Главная</a><a href="../../contacts.html">Контакты</a><a data-shop href="../../catalog.html">Где мой заказ</a></nav>
+</header>
+<main class="wrap page" tabindex="-1">
+  <a class="back-link" data-shop href="../../catalog.html">← В каталог</a>
+  <div class="product-layout" data-product="рг-42">
+    <section class="viewer panel" aria-label="Внешний вид">
+      <div class="model-stage" id="viewer-stage" data-id="рг-42" data-wide>
+        <img class="model" src="../../images/previews/rg42.webp" alt="РГ-42">
+        <canvas class="model model-drag model-wait" aria-label="РГ-42 в 3D" role="img"></canvas>
+      </div>
+      <p class="viewer-note" data-status>Крутите мышью или пальцем</p>
+      <div class="viewer-controls">
+        <button class="btn primary" type="button" data-explode data-target="viewer-stage" aria-pressed="false">Разобрать</button>
+        <button class="btn quiet" type="button" data-reset data-target="viewer-stage">Сбросить вид</button>
+      </div>
+    </section>
+    <section class="product-info">
+      <p class="kicker" data-field="stock-badge">В наличии</p>
+      <h1>РГ-42</h1>
+      <p class="product-price" data-field="price">405 ₽</p>
+      <p class="lead" data-field="description">Многоразовая перезаряжаемая акустическая граната. Разборная, многие детали подходят к другим изделиям.</p>
+      <dl class="specs">
+        <div><dt>Размер</dt><dd data-field="size">60.6 × 60.7 × 118.9 мм</dd></div>
+        <div><dt>Масса</dt><dd data-field="mass">77.56 г</dd></div>
+        <div><dt>Осталось</dt><dd data-field="stock">2 шт</dd></div>
+      </dl>
+      <a class="btn primary wide" data-buy data-shop href="../../catalog.html">Добавить и перейти в корзину</a>
+      <p class="hint">Оформить можно без регистрации. <a href="../../contacts.html">Контакты</a></p>
+    </section>
+  </div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <p>ОГЛУШАЮЩИЙ ВЗРЫВ · изделия для страйкбола</p>
+  <nav aria-label="Внизу страницы">
+    <a data-shop href="../../catalog.html">Каталог</a><a data-shop href="../../catalog.html">Где мой заказ</a><a href="../../contacts.html">Контакты</a><a href="../../privacy.html">Обработка данных</a>
+  </nav>
+</div></footer>
+<script type="module" src="../../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,613 @@
+{
+  "details": [
+    {
+      "id": "1a55c034e1e7ab6f",
+      "name": "ТУМ ПФМ-1с",
+      "price_rub": 20,
+      "volume_cm3": 2.95,
+      "petg_mass_g": 3.75,
+      "size_x": 18.0,
+      "size_y": 18.0,
+      "size_z": 24.9,
+      "color": "#9AA3A8"
+    },
+    {
+      "id": "e78e7cc6c0bea29f",
+      "name": "грабли 1с",
+      "price_rub": 310,
+      "volume_cm3": 49.33,
+      "petg_mass_g": 61.17,
+      "size_x": 21.7,
+      "size_y": 123.3,
+      "size_z": 62.6,
+      "color": "#1D3020"
+    },
+    {
+      "id": "08982dc9607c602e",
+      "name": "затвор",
+      "price_rub": 5,
+      "volume_cm3": 0.52,
+      "petg_mass_g": 0.66,
+      "size_x": 13.8,
+      "size_y": 13.2,
+      "size_z": 10.8,
+      "color": "#75775A"
+    },
+    {
+      "id": "68a6279ff9fc4a26",
+      "name": "инструмент",
+      "price_rub": 10,
+      "volume_cm3": 1.48,
+      "petg_mass_g": 1.89,
+      "size_x": 29.7,
+      "size_y": 24.7,
+      "size_z": 4.6,
+      "color": "#9AA3A8"
+    },
+    {
+      "id": "6c5455a3ca50926a",
+      "name": "клипса",
+      "price_rub": 25,
+      "volume_cm3": 3.17,
+      "petg_mass_g": 4.03,
+      "size_x": 32.1,
+      "size_y": 24.1,
+      "size_z": 26.5,
+      "color": "#9AA3A8"
+    },
+    {
+      "id": "f847702ae169bf43",
+      "name": "направляющая трубка",
+      "price_rub": 15,
+      "volume_cm3": 2.27,
+      "petg_mass_g": 2.89,
+      "size_x": 14.0,
+      "size_y": 12.2,
+      "size_z": 46.9,
+      "color": "#9AA3A8"
+    },
+    {
+      "id": "a19ce1329f429fd6",
+      "name": "переходник",
+      "price_rub": 25,
+      "volume_cm3": 3.46,
+      "petg_mass_g": 4.4,
+      "size_x": 29.6,
+      "size_y": 29.6,
+      "size_z": 11.6,
+      "color": "#111111"
+    },
+    {
+      "id": "9d295ecda7ecbc15",
+      "name": "подвес",
+      "price_rub": 10,
+      "volume_cm3": 1.51,
+      "petg_mass_g": 1.92,
+      "size_x": 5.9,
+      "size_y": 28.2,
+      "size_z": 16.0,
+      "color": "#9AA3A8"
+    },
+    {
+      "id": "b46e1fd0ac971727",
+      "name": "рама чеки ПФМ-1с",
+      "price_rub": 20,
+      "volume_cm3": 2.98,
+      "petg_mass_g": 3.79,
+      "size_x": 50.6,
+      "size_y": 46.0,
+      "size_z": 9.8,
+      "color": "#9AA3A8"
+    },
+    {
+      "id": "8c23626ff65dd100",
+      "name": "скоба ВОГ-17",
+      "price_rub": 25,
+      "volume_cm3": 3.2,
+      "petg_mass_g": 4.06,
+      "size_x": 18.3,
+      "size_y": 22.3,
+      "size_z": 104.4,
+      "color": "#9AA3A8"
+    },
+    {
+      "id": "8ff3491680a846be",
+      "name": "спусковой рычаг ВОГ-25",
+      "price_rub": 25,
+      "volume_cm3": 3.3,
+      "petg_mass_g": 4.18,
+      "size_x": 23.7,
+      "size_y": 22.3,
+      "size_z": 106.2,
+      "color": "#9AA3A8"
+    },
+    {
+      "id": "fa0c3483807778d8",
+      "name": "спусковой рычаг РГ-42",
+      "price_rub": 25,
+      "volume_cm3": 3.76,
+      "petg_mass_g": 4.78,
+      "size_x": 32.2,
+      "size_y": 22.3,
+      "size_z": 118.9,
+      "color": "#9AA3A8"
+    },
+    {
+      "id": "0a2ddd281a0dc2b8",
+      "name": "спусковой рычаг РГД-5",
+      "price_rub": 25,
+      "volume_cm3": 3.36,
+      "petg_mass_g": 4.27,
+      "size_x": 30.6,
+      "size_y": 22.3,
+      "size_z": 107.2,
+      "color": "#9AA3A8"
+    },
+    {
+      "id": "59782a552b5e68e5",
+      "name": "тело РГ-42",
+      "price_rub": 300,
+      "volume_cm3": 46.74,
+      "petg_mass_g": 59.36,
+      "size_x": 60.6,
+      "size_y": 60.6,
+      "size_z": 84.7,
+      "color": "#1D3020"
+    },
+    {
+      "id": "46a08b97b2cc913a",
+      "name": "тело РГД-5",
+      "price_rub": 175,
+      "volume_cm3": 27.37,
+      "petg_mass_g": 34.76,
+      "size_x": 67.3,
+      "size_y": 67.3,
+      "size_z": 73.1,
+      "color": "#1D3020"
+    },
+    {
+      "id": "409f367e772e50df",
+      "name": "тело ВОГ-17",
+      "price_rub": 120,
+      "volume_cm3": 18.48,
+      "petg_mass_g": 23.47,
+      "size_x": 52.6,
+      "size_y": 52.6,
+      "size_z": 105.4,
+      "color": "#111111"
+    },
+    {
+      "id": "a3b9f9c19f1e7874",
+      "name": "тело ВОГ-25",
+      "price_rub": 160,
+      "volume_cm3": 24.64,
+      "petg_mass_g": 31.3,
+      "size_x": 54.3,
+      "size_y": 54.3,
+      "size_z": 77.5,
+      "color": "#111111"
+    },
+    {
+      "id": "ac080815b0946d70",
+      "name": "трубка ударного механизма",
+      "price_rub": 25,
+      "volume_cm3": 3.38,
+      "petg_mass_g": 4.29,
+      "size_x": 18.0,
+      "size_y": 18.0,
+      "size_z": 53.1,
+      "color": "#9AA3A8"
+    },
+    {
+      "id": "66051020148c2aa8",
+      "name": "ударник",
+      "price_rub": 15,
+      "volume_cm3": 1.75,
+      "petg_mass_g": 2.22,
+      "size_x": 11.6,
+      "size_y": 9.9,
+      "size_z": 66.2,
+      "color": "#9AA3A8"
+    },
+    {
+      "id": "f39ea3be66c7b52f",
+      "name": "упор",
+      "price_rub": 10,
+      "volume_cm3": 1.26,
+      "petg_mass_g": 1.61,
+      "size_x": 5.1,
+      "size_y": 56.4,
+      "size_z": 16.0,
+      "color": "#9AA3A8"
+    },
+    {
+      "id": "659fb5c33fa42c64",
+      "name": "чека с кольцом",
+      "price_rub": 10,
+      "volume_cm3": 1.38,
+      "petg_mass_g": 1.75,
+      "size_x": 11.6,
+      "size_y": 60.7,
+      "size_z": 34.7,
+      "color": "#9AA3A8"
+    }
+  ],
+  "products": [
+    {
+      "id": "вог-17",
+      "name": "вог-17",
+      "price": 250,
+      "description": "Многоразовая перезаряжаемая акустическая граната. Разборная, многие детали подходят к другим изделиям.",
+      "stock": 4,
+      "model": "",
+      "image": "",
+      "petg_mass_g": 45.35,
+      "size_x": 52.6,
+      "size_y": 60.7,
+      "size_z": 105.4
+    },
+    {
+      "id": "вог-25",
+      "name": "вог-25",
+      "price": 290,
+      "description": "Многоразовая перезаряжаемая акустическая граната. Разборная, многие детали подходят к другим изделиям.",
+      "stock": 3,
+      "model": "",
+      "image": "",
+      "petg_mass_g": 53.3,
+      "size_x": 54.3,
+      "size_y": 60.7,
+      "size_z": 106.2
+    },
+    {
+      "id": "пфм-1с",
+      "name": "пфм-1с",
+      "price": 375,
+      "description": "Многоразовая перезаряжаемая акустическая мина нажимного действия, работает на пистонах. Разборная, многие детали подходят к другим изделиям.",
+      "stock": 5,
+      "model": "",
+      "image": "",
+      "petg_mass_g": 72.44,
+      "size_x": 21.7,
+      "size_y": 123.3,
+      "size_z": 66.2
+    },
+    {
+      "id": "рг-42",
+      "name": "рг-42",
+      "price": 405,
+      "description": "Многоразовая перезаряжаемая акустическая граната. Разборная, многие детали подходят к другим изделиям.",
+      "stock": 2,
+      "model": "",
+      "image": "",
+      "petg_mass_g": 77.56,
+      "size_x": 60.6,
+      "size_y": 60.7,
+      "size_z": 118.9
+    },
+    {
+      "id": "ргд-5",
+      "name": "ргд-5",
+      "price": 305,
+      "description": "Многоразовая перезаряжаемая акустическая граната. Разборная, многие детали подходят к другим изделиям.",
+      "stock": 1,
+      "model": "",
+      "image": "",
+      "petg_mass_g": 56.85,
+      "size_x": 67.3,
+      "size_y": 67.3,
+      "size_z": 107.2
+    }
+  ],
+  "sets": [
+    {
+      "id": "8c1998b2cda208f6",
+      "name": "Набор из 4 гранат",
+      "good_ids": [
+        "ргд-5",
+        "рг-42",
+        "вог-25",
+        "вог-17"
+      ]
+    }
+  ],
+  "parts": {
+    "вог-17": [
+      {
+        "part_key": "body",
+        "file_name": "body.stl",
+        "color_hex": "#111111",
+        "sort_order": 0,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "ring",
+        "file_name": "ring.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 1,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "bolt",
+        "file_name": "bolt.stl",
+        "color_hex": "#75775A",
+        "sort_order": 2,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "guide-tube",
+        "file_name": "guide-tube.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 3,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "adapter",
+        "file_name": "adapter.stl",
+        "color_hex": "#111111",
+        "sort_order": 4,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "safety-pin",
+        "file_name": "safety-pin.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 5,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "lever",
+        "file_name": "lever.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 6,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "striker-tube",
+        "file_name": "striker-tube.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 7,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "striker",
+        "file_name": "striker.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 8,
+        "explode_offset": 0.24
+      }
+    ],
+    "вог-25": [
+      {
+        "part_key": "body",
+        "file_name": "body.stl",
+        "color_hex": "#111111",
+        "sort_order": 0,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "ring",
+        "file_name": "ring.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 1,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "bolt",
+        "file_name": "bolt.stl",
+        "color_hex": "#75775A",
+        "sort_order": 2,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "guide-tube",
+        "file_name": "guide-tube.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 3,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "adapter",
+        "file_name": "adapter.stl",
+        "color_hex": "#111111",
+        "sort_order": 4,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "safety-pin",
+        "file_name": "safety-pin.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 5,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "lever",
+        "file_name": "lever.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 6,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "striker-tube",
+        "file_name": "striker-tube.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 7,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "striker",
+        "file_name": "striker.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 8,
+        "explode_offset": 0.24
+      }
+    ],
+    "пфм-1с": [
+      {
+        "part_key": "grably",
+        "file_name": "grably.stl",
+        "color_hex": "#1D3020",
+        "sort_order": 0,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "bolt",
+        "file_name": "bolt.stl",
+        "color_hex": "#75775A",
+        "sort_order": 1,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "guide-tube",
+        "file_name": "guide-tube.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 2,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "ring",
+        "file_name": "pin-frame.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 2,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "striker-tube",
+        "file_name": "striker-tube.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 4,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "striker",
+        "file_name": "striker.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 5,
+        "explode_offset": 0.24
+      }
+    ],
+    "рг-42": [
+      {
+        "part_key": "body",
+        "file_name": "body.stl",
+        "color_hex": "#1D3020",
+        "sort_order": 0,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "ring",
+        "file_name": "ring.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 1,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "bolt",
+        "file_name": "bolt.stl",
+        "color_hex": "#75775A",
+        "sort_order": 2,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "guide-tube",
+        "file_name": "guide-tube.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 3,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "safety-pin",
+        "file_name": "safety-pin.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 4,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "lever",
+        "file_name": "lever.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 5,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "striker-tube",
+        "file_name": "striker-tube.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 6,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "striker",
+        "file_name": "striker.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 7,
+        "explode_offset": 0.24
+      }
+    ],
+    "ргд-5": [
+      {
+        "part_key": "body",
+        "file_name": "body.stl",
+        "color_hex": "#1D3020",
+        "sort_order": 0,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "ring",
+        "file_name": "ring.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 1,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "bolt",
+        "file_name": "bolt.stl",
+        "color_hex": "#75775A",
+        "sort_order": 2,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "guide-tube",
+        "file_name": "guide-tube.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 3,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "adapter",
+        "file_name": "adapter.stl",
+        "color_hex": "#111111",
+        "sort_order": 4,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "safety-pin",
+        "file_name": "safety-pin.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 5,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "lever",
+        "file_name": "lever.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 6,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "striker-tube",
+        "file_name": "striker-tube.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 7,
+        "explode_offset": 0.24
+      },
+      {
+        "part_key": "striker",
+        "file_name": "striker.stl",
+        "color_hex": "#9AA3A8",
+        "sort_order": 8,
+        "explode_offset": 0.24
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Creator: CorelDRAW -->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="89.5976mm" height="94.4445mm" version="1.1" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
+viewBox="0 0 1350.5 1423.55"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+ xmlns:xodm="http://www.corel.com/coreldraw/odm/2003">
+ <defs>
+  <style type="text/css">
+   <![CDATA[
+    .fil0 {fill:black}
+    .fil1 {fill:#008CFF}
+    .fil2 {fill:#E100FF}
+    .fil3 {fill:#FFBB00}
+   ]]>
+  </style>
+ </defs>
+ <g id="Слой_x0020_1">
+  <metadata id="CorelCorpID_0Corel-Layer"/>
+  <g id="_2792716452688">
+   <g>
+    <g>
+     <path class="fil0" d="M675.25 497.08l285.07 -285.07 178.17 178.16 -285.07 285.07c95.02,95.02 190.05,190.05 285.07,285.07l-463.24 463.24 -463.23 -463.24c95.02,-95.03 190.04,-190.04 285.07,-285.07 -95.03,-95.03 -190.05,-190.03 -285.07,-285.07l178.17 -178.17c95.02,95.02 190.05,190.05 285.07,285.07zm0 570.14l106.9 -106.9 -106.9 -106.9 -106.9 106.9 106.9 106.9z"/>
+    </g>
+    <path class="fil1" d="M301.09 799.96c-68.88,68.88 -180.55,68.88 -249.43,-0 -68.88,-68.88 -68.88,-180.55 0,-249.43 68.88,-68.88 180.55,-68.88 249.43,0 68.88,68.88 68.88,180.55 0,249.43z"/>
+    <path class="fil2" d="M799.96 301.09c-68.88,68.88 -180.55,68.88 -249.43,0 -68.88,-68.88 -68.88,-180.55 0,-249.43 68.88,-68.88 180.55,-68.88 249.43,0 68.88,68.88 68.88,180.55 0,249.43z"/>
+    <path class="fil3" d="M1298.84 799.96c-68.88,68.88 -180.55,68.88 -249.43,0 -68.88,-68.87 -68.88,-180.55 0,-249.43 68.88,-68.88 180.55,-68.88 249.43,0 68.88,68.88 68.88,180.55 0,249.43z"/>
+   </g>
+  </g>
+ </g>
+</svg>

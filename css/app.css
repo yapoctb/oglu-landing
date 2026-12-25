@@ -1,0 +1,277 @@
+/* Шрифты лежат у нас. Inter режется на части, браузер берёт только нужные буквы. */
+@font-face { font-family: 'MV-SKIFER'; src: url('../fonts/mv-skifer.woff2') format('woff2'); font-display: swap }
+@font-face { font-family: Inter; src: url('../fonts/inter-cyrillic.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116 }
+@font-face { font-family: Inter; src: url('../fonts/inter-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD }
+@font-face { font-family: Inter; src: url('../fonts/inter-ruble.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+20BD }
+
+:root {
+  --accent: #8bbf00; --accent-hover: #a3dc0b; --on-accent: #111510;
+  --ink: #111510; --muted: #59624f; --line: #c9d3c2; --panel: #f6f9f2; --surface: #e9ede6;
+  --header: rgb(255 255 255 / .92); --bad: #b3261e;
+  --radius: 18px;
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  --accent: #d6ff00; --accent-hover: #e6ff66;
+  --ink: #f2f7ee; --muted: #94a18f; --line: #2a3528; --panel: #161c15; --surface: #080b08;
+  --header: rgb(18 23 18 / .92); --bad: #ff8a80;
+  color-scheme: dark;
+}
+
+/* --- Основа --- */
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; scrollbar-gutter: stable }
+body {
+  display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; margin: 0; overflow-x: clip;
+  background: var(--surface); color: var(--ink);
+  font: 16px/1.5 Inter, 'Segoe UI', Arial, sans-serif; -webkit-font-smoothing: antialiased;
+}
+#app { display: flex; flex: 1; flex-direction: column }
+main { flex: 1 }
+main:focus { outline: none }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0 }
+ul, ol { list-style: none }
+h1, h2, h3 { line-height: 1.1; letter-spacing: -.03em; overflow-wrap: break-word }
+h1 { font-size: clamp(32px, 5vw, 54px); font-weight: 800; letter-spacing: -.045em }
+h2 { font-size: 24px; font-weight: 800 }
+h3 { font-size: 18px; font-weight: 700 }
+a { color: inherit; text-decoration: none }
+p a, label a { text-decoration: underline; text-underline-offset: 3px }
+button, input, textarea, select { font: inherit; color: inherit }
+button { cursor: pointer }
+button:disabled { cursor: default }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px }
+
+.wrap { width: min(1240px, 100% - 48px); margin-inline: auto }
+.page { padding-block: 112px 80px }
+.section { padding-bottom: 72px }
+.panel { border-radius: var(--radius); background: var(--panel); padding: 24px }
+.hint { color: var(--muted); font-size: 14px }
+.notice { color: var(--bad); font-size: 15px; font-weight: 600; line-height: 1.4 }
+.kicker { display: inline-block; padding: 6px 12px; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase }
+.lead { color: var(--muted); font-size: clamp(16px, 2vw, 19px); font-weight: 500 }
+.back-link { color: var(--muted); font-size: 14px; font-weight: 600 }
+.back-link:hover { color: var(--ink) }
+.section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 20px; margin-bottom: 24px }
+.section-head h1, .section-head h2 { min-width: 0; font-size: clamp(32px, 5vw, 54px); letter-spacing: -.045em }
+.section-head > p { color: var(--muted); font-size: 15px; font-weight: 600 }
+.actions { display: flex; flex-wrap: wrap; gap: 10px }
+.state { display: grid; gap: 16px; justify-items: start; max-width: 620px }
+.state > * { max-width: 100% }
+
+/* --- Кнопки и поля --- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 22px;
+  border: 0; border-radius: 999px; background: none; font-size: 15px; font-weight: 700; line-height: 1.2; text-align: center;
+}
+.btn.primary { background: var(--accent); color: var(--on-accent) }
+.btn.quiet { background: var(--surface) }
+.btn.wide { width: 100% }
+.btn:disabled { background: var(--line); color: var(--muted) }
+.link-button { padding: 6px 12px 6px 0; border: 0; background: none; color: var(--muted); font-size: 14px; text-decoration: underline; text-underline-offset: 3px }
+@media (hover: hover) {
+  .btn.primary:hover:not(:disabled), .round:hover { background: var(--accent-hover) }
+  .btn.ghost:hover, .btn.quiet:hover:not(:disabled) { background: var(--line) }
+  .link-button:hover { color: var(--ink) }
+}
+
+form { display: grid; gap: 16px }
+label { display: grid; gap: 6px; color: var(--muted); font-size: 14px; font-weight: 600 }
+input, textarea, select {
+  width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid transparent; border-radius: 10px;
+  background: var(--surface); color: var(--ink); font-size: 16px; font-weight: 400;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 0 }
+::placeholder { color: var(--muted); opacity: .75 }
+textarea { resize: vertical }
+.check { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 15px; font-weight: 500 }
+.check input { flex: none; width: 20px; height: 20px; min-height: 0; margin: 0; padding: 0; accent-color: var(--accent) }
+.check.consent { align-items: start; line-height: 1.4 }
+
+/* --- Шапка --- */
+.site-header {
+  position: fixed; inset: 8px 8px auto; z-index: 30; max-width: 1440px; margin-inline: auto; border-radius: 36px;
+  background: var(--header); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 72px; padding: 0 12px }
+.brand { display: flex; align-items: center; gap: 12px; font: 17px/1.05 'MV-SKIFER', Inter, sans-serif; letter-spacing: .05em; white-space: nowrap }
+.brand img { display: block; margin-left: 3px }
+.site-nav { display: flex; gap: 24px; font-size: 18px; font-weight: 700 }
+.site-nav a { padding: 8px 0; border-bottom: 3px solid transparent }
+.site-nav a[aria-current], .site-nav a:hover { border-color: var(--accent) }
+.header-actions { display: flex; align-items: center; gap: 10px }
+.round { display: grid; place-items: center; flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 18px; font-weight: 700 }
+.login-link { visibility: hidden; width: 124px; padding: 0 16px; border-radius: 999px; background: var(--surface); font-size: 15px; font-weight: 700; line-height: 48px; text-align: center }
+.login-link span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.login-link.ready { visibility: visible }
+.cart-link { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 6px 0 16px; border-radius: 999px; background: var(--ink); color: var(--accent); font-size: 15px; font-weight: 700 }
+.cart-badge { display: grid; place-items: center; min-width: 36px; height: 36px; padding: 0 8px; border-radius: 18px; background: var(--accent); color: var(--on-accent); font-size: 14px }
+[data-theme='dark'] .cart-link { background: var(--accent); color: var(--on-accent) }
+[data-theme='dark'] .cart-badge { background: var(--on-accent); color: var(--accent) }
+.site-menu { display: grid; padding: 4px 12px 16px }
+.site-menu a, .site-menu button { padding: 12px 10px; border: 0; border-top: 1px solid var(--line); background: none; font-size: 18px; font-weight: 700; text-align: left }
+.site-menu a[aria-current] { box-shadow: inset 4px 0 var(--accent) }
+
+/* --- Подвал и сообщение --- */
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; font-weight: 500 }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-block: 24px }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px }
+.site-footer a:hover { color: var(--ink) }
+.toast { position: fixed; bottom: 24px; left: 50%; z-index: 80; width: max-content; max-width: calc(100vw - 32px); padding: 12px 20px; border-radius: 24px; background: var(--ink); color: var(--surface); font-size: 15px; font-weight: 700; text-align: center; transform: translate(-50%, 8px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s }
+.toast.show { transform: translate(-50%); opacity: 1 }
+
+/* --- Главная --- */
+.hero { position: relative; min-height: 100vh; min-height: 100svh; padding: 112px max(24px, 50vw - 620px) 60px; overflow: clip }
+.hero-copy { position: relative; z-index: 1; display: grid; gap: 24px; justify-items: start; max-width: 700px; pointer-events: none }
+.hero-copy > * { pointer-events: auto }
+.hero h1 { font-size: clamp(44px, 7.4vw, 96px); line-height: .95; letter-spacing: -.055em }
+.hero h1 span { color: var(--muted) }
+.hero .lead { max-width: 560px }
+.hero-model { position: absolute; inset: 0; pointer-events: none }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; counter-reset: step }
+.steps li { display: grid; gap: 10px; align-content: start; counter-increment: step }
+.steps li::before { content: counter(step); font-size: 44px; font-weight: 800; line-height: 1; color: var(--muted) }
+.steps p { color: var(--muted); font-size: 15px }
+
+/* --- Каталог --- */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px }
+.tabs button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 22px; background: var(--panel); font-size: 15px; font-weight: 700 }
+.tabs button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent) }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(286px, 100%), 1fr)); gap: 16px }
+/* Подпись идёт вдоль левого края, модель справа от неё, кнопки снизу: ничего не накладывается. */
+.product-card { --title: 52px; --bottom: 64px; position: relative; aspect-ratio: 3 / 4; border-radius: 24px; background: var(--panel); overflow: hidden; container-type: inline-size }
+.product-card:empty { opacity: .6 }
+.card-view { position: absolute; inset: 8px 8px var(--bottom) var(--title) }
+.card-title { position: absolute; inset: 14px auto var(--bottom) 0; display: grid; place-items: center; width: var(--title); font-size: 1px; line-height: 1; letter-spacing: 0 }
+/* Размер подписи: чтобы название любой длины уместилось в высоту карточки. */
+.card-title, .card-title a { writing-mode: vertical-rl; white-space: nowrap; text-overflow: ellipsis; font-weight: 800 }
+.card-title { font-size: clamp(14px, (133cqw - 90px) / var(--letters) / .76, 34px) }
+.card-title a::after { content: ''; position: absolute; inset: -14px -100cqw calc(-1 * var(--bottom)) 0 }
+.product-card:has(.card-title a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px }
+.card-title a:focus-visible { outline: none }
+.card-bottom { position: absolute; inset: auto 10px 10px 16px; display: flex; align-items: center; gap: 5px }
+.card-price { margin-right: auto; font-size: 18px; font-weight: 800; letter-spacing: -.03em; white-space: nowrap }
+[data-theme='dark'] .card-price { color: var(--accent) }
+.card-bottom .btn { padding: 8px 11px; font-size: 14px; white-space: nowrap }
+.card-more { position: absolute; inset: 0 0 var(--bottom); display: grid; gap: 12px; align-content: start; padding: 20px; background: var(--panel); overflow: auto; font-size: 15px; line-height: 1.4 }
+.card-more dt { color: var(--muted); font-size: 13px; font-weight: 600 }
+.model { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain }
+.model-drag { touch-action: pan-y; cursor: grab }
+.model-drag:active { cursor: grabbing }
+.model-wait { visibility: hidden }
+
+/* --- Товар --- */
+.product-layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: start; margin-top: 16px }
+.viewer { position: relative; min-height: 560px; overflow: hidden }
+.viewer > .model { inset: 40px 0 72px; height: calc(100% - 112px) }
+.viewer-note { position: absolute; inset: 16px 20px auto; color: var(--muted); font-size: 14px; font-weight: 500; pointer-events: none }
+.viewer-controls { position: absolute; inset: auto 16px 16px; display: flex; gap: 8px }
+.product-info { display: grid; gap: 20px; justify-items: start }
+.product-info h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1 }
+.product-price { font-size: 34px; font-weight: 800; line-height: 1; letter-spacing: -.03em }
+.specs { width: 100% }
+.specs div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line) }
+.specs dt { color: var(--muted) }
+.specs dd { font-weight: 600; text-align: right }
+
+/* --- Корзина и кабинет: слева список, справа форма --- */
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: start }
+.side { display: grid; gap: 20px }
+.side-form { display: grid; gap: 16px }
+.cart-list li { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto 100px auto; gap: 16px; align-items: center; padding: 14px 0 }
+.cart-list li + li { border-top: 1px solid var(--line) }
+.cart-list li:first-child { padding-top: 0 }
+.cart-list li:last-child { padding-bottom: 0 }
+.cart-thumb { display: grid; place-items: center; width: 72px; height: 72px; padding: 4px; border-radius: 12px; background: var(--surface); object-fit: contain; color: var(--muted); font-size: 24px; font-weight: 800; text-transform: uppercase }
+.cart-name { font-weight: 700; line-height: 1.3; overflow-wrap: anywhere }
+.cart-name small { display: block; margin-top: 3px; color: var(--muted); font-size: 14px; font-weight: 500 }
+.cart-problem { display: block; margin-top: 4px; color: var(--bad); font-size: 14px }
+.cart-qty { display: flex; align-items: center; gap: 4px }
+.cart-qty button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface); font-size: 20px; line-height: 1 }
+.cart-qty button:disabled { opacity: .4 }
+.cart-qty input { width: 56px; padding: 8px 4px; font-weight: 700; text-align: center; appearance: textfield; -moz-appearance: textfield }
+.cart-qty input::-webkit-inner-spin-button { appearance: none }
+.cart-line-sum { font-weight: 800; text-align: right; white-space: nowrap }
+.cart-remove { padding: 10px 0; border: 0; background: none; color: var(--muted); font-size: 14px; text-decoration: underline; text-underline-offset: 3px }
+.cart-remove:hover { color: var(--ink) }
+.cart-sum { display: flex; align-items: baseline; justify-content: space-between; color: var(--muted); font-size: 15px }
+.cart-sum strong { color: var(--ink); font-size: 28px; font-weight: 800; letter-spacing: -.03em }
+.delivery { display: grid; gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0 }
+.delivery legend { margin-bottom: 10px; padding: 0; color: var(--muted); font-size: 14px; font-weight: 600 }
+
+.account-heading { margin-bottom: 16px }
+.order-card { margin-bottom: 14px; padding: 20px 24px; border-radius: var(--radius); background: var(--panel) }
+.order-card p { margin-top: 10px; color: var(--muted); font-size: 15px; overflow-wrap: anywhere }
+.order-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px }
+.order-top time { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; font-weight: 500; letter-spacing: 0 }
+.order-status { padding: 6px 14px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 700 }
+.order-status.completed, .order-status.cancelled { background: var(--surface); color: var(--ink) }
+.order-lines { width: 100% }
+.order-lines li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0 }
+.order-lines li > :last-child { white-space: nowrap }
+.address-list { overflow-wrap: anywhere }
+.address-list li { padding: 12px 0; border-bottom: 1px solid var(--line) }
+.address-list li:first-child { padding-top: 0 }
+.address-list small { display: block; color: var(--muted); font-size: 14px }
+summary { cursor: pointer; font-size: 18px; font-weight: 700 }
+details form { margin-top: 16px }
+
+/* --- Вход, контакты, тексты --- */
+.auth-page { display: grid; place-items: center; padding: 112px 20px 48px }
+.auth-card { display: grid; gap: 16px; width: min(440px, 100%); padding: 32px; border-radius: 28px; background: var(--panel) }
+.auth-card h1 { font-size: 34px }
+.track-result { display: grid; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line) }
+.track-result > p:first-child { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px }
+.contact-card { display: grid; gap: 8px; padding: 24px; border-radius: var(--radius); background: var(--panel); overflow-wrap: anywhere }
+.contact-card span { color: var(--muted); font-size: 14px; font-weight: 600 }
+.contact-card strong { font-size: 20px; line-height: 1.3 }
+.contact-card.accent, .contact-card.accent span { background: var(--accent); color: var(--on-accent) }
+a.contact-card:hover { box-shadow: inset 0 0 0 2px var(--accent) }
+.text-page { display: grid; gap: 16px; max-width: 760px }
+.text-page h1 { font-size: clamp(28px, 4vw, 40px) }
+.text-page h2 { margin-top: 12px }
+.text-page ul { display: grid; gap: 8px; padding-left: 20px; list-style: disc }
+
+/* --- Плавная смена темы --- */
+body, .site-header, .panel, .product-card, .contact-card, .auth-card, .order-card, .btn, .round, .cart-link, .login-link, input, textarea, select {
+  transition: background-color .3s ease, color .3s ease;
+}
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .4s }
+
+@media (max-width: 900px) {
+  .columns, .product-layout { grid-template-columns: 1fr }
+  .viewer { min-height: 460px }
+}
+@media (max-width: 600px) {
+  .wrap { width: calc(100% - 32px) }
+  .page { padding-block: 96px 56px }
+  .header-inner { gap: 8px; height: 62px; padding: 0 9px }
+  .brand { gap: 8px; font-size: 13px }
+  .brand img { width: 36px; height: 36px }
+  .header-actions { gap: 6px }
+  .round { width: 44px; height: 44px }
+  .login-link { width: 44px; height: 44px; padding: 0; background: var(--surface) url('../images/user.svg') center / 22px no-repeat }
+  .login-link span, .cart-link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  [data-theme='dark'] .login-link { background-image: url('../images/user-light.svg') }
+  .cart-link { height: 44px; padding: 0 4px 0 38px; background: var(--ink) url('../images/cart.svg') 10px center / 22px no-repeat }
+  [data-theme='dark'] .cart-link { background: var(--accent) url('../images/cart-dark.svg') 10px center / 22px no-repeat }
+  .hero { padding: 96px 16px 0; min-height: min(100svh, 860px) }
+  .hero-copy { gap: 18px }
+  .hero-model { inset: 260px 0 0 }
+  .section { padding-bottom: 48px }
+  .product-card { aspect-ratio: 1 }
+  .card-title { font-size: clamp(14px, (100cqw - 90px) / var(--letters) / .76, 30px) }
+  .panel, .order-card { padding: 18px }
+  .auth-card { padding: 24px 20px }
+  .cart-list li { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 10px 12px }
+  .cart-thumb { width: 64px; height: 64px }
+  .cart-remove { grid-area: 1 / 3; align-self: start; padding-top: 0 }
+  .cart-qty { grid-column: 1 / 3 }
+}
+@media (max-width: 380px) { .brand span { display: none } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  *, ::before, ::after, ::view-transition-old(root), ::view-transition-new(root) { transition: none !important; animation: none !important }
+}
