@@ -1,6 +1,6 @@
-// Форма заказа: POST на Cloudflare Worker → сообщение в личку Telegram.
+// Форма заказа: POST на Netlify Function → сообщение в личку Telegram.
 (function () {
-  var MODAL = 'https://api.оглушающий.рф/order'
+  var ENDPOINT = 'https://oglu-order-api.netlify.app/.netlify/functions/order'
   var modal = document.getElementById('order-modal')
   var form = document.getElementById('order-form')
   if (!modal || !form) return
@@ -34,7 +34,7 @@
     submit.disabled = true
     status.textContent = 'Отправляем…'
     try {
-      var r = await fetch(MODAL, {
+      var r = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
