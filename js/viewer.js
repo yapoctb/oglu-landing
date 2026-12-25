@@ -321,7 +321,7 @@ async function buildAssembly(view, rawId, { hero = false, wide = false } = {}) {
 }
 
 // Отдельная деталь и набор — как в магазине.
-async function detail(view, id) {
+async function detail(view, { id, color }) {
   const shape = await geometry(`details/${id.toLowerCase()}`)
   view.scene.clear()
   lights(view.scene, 1.9, 2.1, 1)
@@ -332,7 +332,7 @@ async function detail(view, id) {
   camera.lookAt(0, 0, 0)
   camera.zoom = 0.95
   camera.updateProjectionMatrix()
-  const mesh = new Mesh(shape, new MeshStandardMaterial({ color: '#9aa3a8', metalness: 0.05, roughness: 0.92 }))
+  const mesh = new Mesh(shape, new MeshStandardMaterial({ color: color || '#9aa3a8', metalness: 0.05, roughness: 0.92 }))
   const size = shape.boundingBox.getSize(new Vector3())
   mesh.scale.setScalar(2.6 / Math.max(size.x, size.y, size.z, 1))
   mesh.position.copy(shape.boundingBox.getCenter(new Vector3())).multiplyScalar(-mesh.scale.x)
@@ -423,7 +423,7 @@ export function show(canvas, spec, { hero = false, wide = false, onstate = () =>
   view.ready = false
   view.step = null
   const task = typeof spec === 'string' ? buildAssembly(view, spec, { hero, wide })
-    : spec.kind === 'detail' ? detail(view, spec.id)
+    : spec.kind === 'detail' ? detail(view, spec)
     : spec.kind === 'kit' ? kit(view, spec.ids)
     : buildAssembly(view, spec.id, { hero, wide })
   task.then(() => {
