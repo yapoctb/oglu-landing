@@ -1,4 +1,7 @@
 # Привязка Mini App к боту: читает токен из .bot.env и ставит кнопку меню.
+# Внимание: скрипт меняет ТОЛЬКО Menu Button (setChatMenuButton).
+# Настройка BotFather «Main App» (кнопка Open App в профиле бота) этим вызовом
+# не включается и не сбрасывается — она задаётся отдельно в BotFather.
 import json
 import os
 import urllib.request
@@ -34,3 +37,4 @@ res = api('setChatMenuButton', {
     }
 })
 print('Кнопка Mini App:', res.get('ok'), res.get('description', ''))
+print('Текущая кнопка меню:', json.dumps(api('getChatMenuButton'), ensure_ascii=False))

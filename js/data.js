@@ -1,5 +1,9 @@
 // Данные: локальная копия из shop-v2 + живая таблица «БД» в Google Sheets.
 // Google Sheets отдаёт JSON только через JSONP (без CORS), поэтому подключаем скриптом.
+// Пока цены всех гранат и мин заданы локально в data/shop.json (400 ₽).
+// Чтобы снова брать цены из Google-таблицы, поставьте false.
+const LOCAL_ONLY_PRICES = true
+
 const SHEET_ID = '1cSOcgwaR8_8emVFR5KUPA2aOYFTbWprmlNLJzhE7kvo'
 const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=responseHandler:__ogluSheet;out:json`
 
@@ -77,7 +81,7 @@ export async function loadShopData() {
       if (p) {
         // Пустые ячейки и «Пока пусто» не затирают скопированные данные.
         const price = num(row.price)
-        if (price != null) p.price = price
+        if (price != null && !LOCAL_ONLY_PRICES) p.price = price
         const stock = num(row.stock)
         if (stock != null) p.stock = Math.round(stock)
         if (row.size && row.size.toLowerCase() !== 'пока пусто') p.size = row.size
