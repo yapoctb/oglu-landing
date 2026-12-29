@@ -3,6 +3,7 @@
   var KEY = 'oglu-cart'
   var products = {}
   var details = {}
+  var sets = {}
   var local = null
 
   function base() {
@@ -22,6 +23,7 @@
       if (d) {
         (d.products || []).forEach(function (p) { products[p.id.toLowerCase()] = p })
         ;(d.details || []).forEach(function (p) { details[p.id.toLowerCase()] = p })
+        ;(d.sets || []).forEach(function (p) { sets[p.id.toLowerCase()] = p })
       }
       cb(products)
     }).catch(function () { cb(products) })
@@ -29,6 +31,9 @@
   function syncDetails() {
     if (window.__shopData && window.__shopData.details) {
       ;(window.__shopData.details || []).forEach(function (p) { details[p.id.toLowerCase()] = p })
+    }
+    if (window.__shopData && window.__shopData.sets) {
+      ;(window.__shopData.sets || []).forEach(function (p) { sets[p.id.toLowerCase()] = p })
     }
   }
   window.addEventListener('shop:ready', function (e) {
@@ -56,7 +61,7 @@
   function find(id) {
     syncDetails()
     var k = String(id || '').toLowerCase()
-    return products[k] || details[k] || null
+    return products[k] || details[k] || sets[k] || null
   }
   function title(id) {
     var p = find(id)

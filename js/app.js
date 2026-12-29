@@ -152,7 +152,7 @@ document.addEventListener('click', (e) => {
 
 // Карточки вкладок «Детали» и «Наборы» — те же классы, что в Catalog.svelte.
 const money = (v) => `${Number(v).toLocaleString('ru-RU')} ₽`
-function cardShell(id, title, price, fields, specAttrs, preview) {
+function cardShell(id, title, price, fields, specAttrs, preview, link) {
   return `<article class="product-card" style="--letters:${title.length}">
     <div class="card-view">
       <div class="model-stage" ${specAttrs} data-hover=".product-card">
@@ -160,7 +160,7 @@ function cardShell(id, title, price, fields, specAttrs, preview) {
         <canvas class="model model-drag model-wait" aria-hidden="true"></canvas>
       </div>
     </div>
-    <h3 class="card-title">${title}</h3>
+    <h3 class="card-title">${link ? `<a href="${link}">${title}</a>` : title}</h3>
     <div class="card-more" hidden>${fields.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</div>
     <div class="card-bottom">
       <div class="card-price">${price}</div>
@@ -183,7 +183,8 @@ function renderDetails() {
       ['Масса', d.petg_mass_g && `${d.petg_mass_g} г`],
     ].filter(([, v]) => v)
     return cardShell(d.id, title, d.price_rub > 0 ? money(d.price_rub) : 'Нет цены', fields,
-      d.id ? `data-detail="${d.id}" data-color="${d.color || '#9aa3a8'}"` : '', d.id ? `${PREVIEWS}${d.id}.webp` : '')
+      d.id ? `data-detail="${d.id}" data-color="${d.color || '#9aa3a8'}"` : '', d.id ? `${PREVIEWS}${d.id}.webp` : '',
+      d.id ? `detail/${encodeURIComponent(d.id)}/` : '')
   }).join('')
   panel.querySelectorAll('.model-stage').forEach(observe)
 }
@@ -195,7 +196,7 @@ function renderSets() {
   panel.innerHTML = list.map((s) => {
     const title = s.name.toUpperCase()
     const ids = (s.good_ids || []).filter((id) => id in IMAGES)
-    return cardShell(s.id, title, 'Цена уточняется', [['Состав', ids.join(', ')], ['Наличие', 'Собираем под заказ']],
+    return cardShell(s.id, title, s.price > 0 ? money(s.price) : 'Цена уточняется', [['Состав', ids.join(', ')], ['Наличие', 'Собираем под заказ']],
       `data-kit="${ids.join(',')}"`, '')
   }).join('')
   panel.querySelectorAll('.model-stage').forEach(observe)
@@ -218,6 +219,50 @@ if (heroStage) {
   })
 }
 
+const PART_NAMES = {
+  body: 'Корпус', grably: 'Грабли', bolt: 'Затвор',
+  'guide-tube': 'Направляющая трубка', adapter: 'Переходник',
+  'safety-pin': 'Чека с кольцом', ring: 'Клипса', clip: 'Клипса',
+  lever: 'Спусковой рычаг', 'striker-tube': 'Трубка ударного механизма',
+  striker: 'Ударник',
+  'ргд-5:body': 'Тело РГД-5', 'рг-42:body': 'Тело РГ-42',
+  'вог-17:body': 'Тело ВОГ-17', 'вог-25:body': 'Тело ВОГ-25',
+}
+const DETAIL_IDS = {
+  'ргд-5:body': '46a08b97b2cc913a', 'рг-42:body': '59782a552b5e68e5',
+  'вог-17:body': '409f367e772e50df', 'вог-25:body': 'a3b9f9c19f1e7874',
+  'пфм-1с:grably': 'e78e7cc6c0bea29f',
+  bolt: '08982dc9607c602e', 'guide-tube': 'f847702ae169bf43',
+  adapter: 'a19ce1329f429fd6', 'safety-pin': '659fb5c33fa42c64',
+  ring: '6c5455a3ca50926a',
+  'ргд-5:lever': '0a2ddd281a0dc2b8', 'рг-42:lever': 'fa0c3483807778d8',
+  'вог-25:lever': '8ff3491680a846be',
+  'striker-tube': 'ac080815b0946d70', striker: '66051020148c2aa8',
+}
+async function renderComposition() {
+  const root = document.querySelector('[data-composition]')
+  if (!root) return
+  const key = document.querySelector('.product-layout')?.dataset.product?.toLowerCase()
+  const list = root.querySelector('[data-composition-list]')
+  const count = root.querySelector('[data-composition-count]')
+  if (!key || !list) return
+  try {
+    const brand = document.querySelector('.brand')
+    const d = await (await fetch(new URL('data/shop.json', brand ? brand.href : location.href), { cache: 'no-store' })).json()
+    const parts = d.parts?.[key] || []
+    count.textContent = `${parts.length} деталей`
+    list.innerHTML = parts.map((p, i) => {
+      const tag = DETAIL_IDS[key + ':' + p.part_key] || DETAIL_IDS[p.part_key] || ''
+      const name = PART_NAMES[key + ':' + p.part_key] || PART_NAMES[p.part_key] || p.part_key
+      const dot = `<span class="composition-dot" style="background:${/^#[0-9A-Fa-f]{6}$/.test(p.color_hex || '') ? p.color_hex : '#9aa3a8'}"></span>`
+      const body = `<span class="composition-num">${String(i + 1).padStart(2, '0')}</span>${dot}<strong>${name}</strong>`
+      return tag
+        ? `<a class="composition-item" href="../../detail/${tag}/">${body}</a>`
+        : `<article class="composition-item">${body}</article>`
+    }).join('')
+  } catch { count.textContent = '' }
+}
+
 // Данные из копии + живой Google-таблицы «БД».
 loadShopData().then(({ products, details, sets, source }) => {
   window.__shopData = { products, details, sets }
@@ -227,4 +272,5 @@ loadShopData().then(({ products, details, sets, source }) => {
   const active = document.querySelector('[data-tab][aria-pressed="true"]')?.dataset.tab
   if (active === 'details') renderDetails()
   if (active === 'sets') renderSets()
+  renderComposition()
 })

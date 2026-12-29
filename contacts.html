@@ -17,12 +17,12 @@
   <link rel="preload" href="fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/app.css">
-  <link rel="stylesheet" href="css/landing-extra.css?v=5">
+  <link rel="stylesheet" href="css/landing-extra.css?v=8">
   <script type="importmap">
     { "imports": { "three": "./js/three.module.js", "three/addons/": "./js/addons/" } }
   </script>
   <script src="js/telegram.js"></script>
-  <script src="js/cart.js"></script>
+  <script src="js/cart.js?v=2"></script>
   <script>
     (function () {
       var saved = localStorage.getItem('site-theme')
@@ -37,56 +37,25 @@
     <nav class="site-nav" aria-label="Разделы"><a href="index.html">Каталог</a><a href="/vizitka.html">Визитка</a><a href="contacts.html" aria-current="page">Контакты</a></nav>
     <div class="header-actions">
       <button class="round theme-toggle" type="button" aria-label="Переключить тему">☾</button>
-      <a class="login-link ready" data-shop href="catalog.html" aria-label="Войти"><span>Войти</span></a>
       <a class="cart-link" href="/cart.html" aria-label="Корзина, товаров: 0"><span>Корзина</span><b class="cart-badge">0</b></a>
       <button class="round menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu">☰</button>
     </div>
   </div>
-  <nav class="site-menu" id="menu" aria-label="Разделы" hidden><a href="index.html">Каталог</a><a href="/vizitka.html">Визитка</a><a href="contacts.html" aria-current="page">Контакты</a><a data-shop href="catalog.html">Где мой заказ</a></nav>
+  <nav class="site-menu" id="menu" aria-label="Разделы" hidden><a href="index.html">Каталог</a><a href="/vizitka.html">Визитка</a><a href="contacts.html" aria-current="page">Контакты</a></nav>
 </header>
 <main class="wrap page" tabindex="-1">
   <div class="section-head"><h1>Контакты</h1></div>
-  <p><button class="btn primary" type="button" data-order>Заказать</button></p>
   <div class="contact-grid">
     <a class="contact-card accent" href="https://taplink.cc/o83pb18" target="_blank" rel="noopener"><span>Все изделия и связь</span><strong>taplink.cc/o83pb18</strong></a>
 <a class="contact-card" href="https://vk.ru/o83pb18" target="_blank" rel="noopener"><span>ВКонтакте</span><strong>vk.ru/o83pb18</strong></a><a class="contact-card" href="https://t.me/o83pb18" target="_blank" rel="noopener"><span>Телеграм-канал</span><strong>t.me/o83pb18</strong></a><a class="contact-card" href="https://www.tiktok.com/@o83pb18" target="_blank" rel="noopener"><span>Тик-Ток</span><strong>@o83pb18</strong></a><a class="contact-card" href="https://www.youtube.com/@o83pb18" target="_blank" rel="noopener"><span>Ютуб</span><strong>@o83pb18</strong></a><a class="contact-card" href="https://www.instagram.com/o83pb18/" target="_blank" rel="noopener"><span>Инстаграм</span><strong>@o83pb18</strong></a>
   </div>
 </main>
-<div class="order-modal" id="order-modal" hidden>
-  <div class="order-backdrop" data-order-close></div>
-  <div class="panel order-box" role="dialog" aria-modal="true" aria-labelledby="order-title">
-    <div class="order-head"><h2 id="order-title">Заказать изделие</h2><button class="round" type="button" data-order-close aria-label="Закрыть">✕</button></div>
-    <form id="order-form" class="order-form">
-      <label>Имя<input name="name" required autocomplete="name" placeholder="Как к вам обращаться"></label>
-      <label>Телефон<input name="phone" required autocomplete="tel" placeholder="+7 900 000-00-00"></label>
-      <label>Индекс получателя<input name="index" required inputmode="numeric" autocomplete="postal-code" maxlength="6" pattern="[0-9]{6}" placeholder="6 цифр, например 190005"></label>
-      <p class="index-note" data-index-note hidden></p>
-      <label>Адрес получателя<input name="address" required autocomplete="street-address" placeholder="Город, улица, дом"></label>
-      <div class="address-suggest" data-address-suggest hidden></div>
-      <button class="btn quiet" type="button" data-map-toggle aria-expanded="false">Выбрать адрес на карте</button>
-      <div class="address-map" data-address-map hidden>
-        <div class="address-map-canvas" data-address-map-canvas></div>
-        <p class="hint">Нажмите на карту или перетащите метку — подставим адрес и индекс</p>
-        <a class="yandex-link" data-yandex-link href="#" target="_blank" rel="noopener" hidden>Открыть точку на Яндекс.Картах ↗</a>
-      </div>
-      <p class="delivery-estimate" id="delivery-estimate" hidden></p>
-      <label>Комментарий<textarea name="comment" rows="2" placeholder="Необязательно"></textarea></label>
-      <input class="order-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <input type="hidden" name="item">
-      <input type="hidden" name="items">
-      <button class="btn primary wide" type="submit">Отправить заказ</button>
-      <p class="hint order-status" role="status"></p>
-    </form>
-  </div>
-</div>
-<script src="js/maps-config.js?v=2"></script>
-<script src="js/order.js?v=7"></script>
 <footer class="site-footer"><div class="wrap">
   <p>ОГЛУШАЮЩИЙ ВЗРЫВ · изделия для страйкбола</p>
   <nav aria-label="Внизу страницы">
-    <a data-shop href="index.html">Каталог</a><a href="/vizitka.html">Визитка</a><a data-shop href="catalog.html">Где мой заказ</a><a href="contacts.html">Контакты</a><a href="privacy.html">Обработка данных</a>
+    <a data-shop href="index.html">Каталог</a><a href="/vizitka.html">Визитка</a><a href="contacts.html">Контакты</a><a href="privacy.html">Обработка данных</a>
   </nav>
 </div></footer>
-<script type="module" src="js/app.js"></script>
+<script type="module" src="js/app.js?v=3"></script>
 </body>
 </html>
