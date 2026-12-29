@@ -132,6 +132,8 @@
     suggestController = new AbortController()
     var qs = new URLSearchParams(params)
     qs.set('mode', mode)
+    var key = String(window.YANDEX_MAPS_KEY || '').trim()
+    if (key) qs.set('key', key)
     return fetch(GEO_ENDPOINT + '?' + qs.toString(), { signal: suggestController.signal })
       .then(function (r) { return r.json() })
       .catch(function () { return { ok: false } })
@@ -156,9 +158,9 @@
     } else if (force) {
       setIndexNote('Точка не привязана к дому или улице — укажите индекс вручную')
     }
-    if (map && marker && lat != null && lon != null) {
-      marker.setLatLng([lat, lon])
-      map.panTo([lat, lon])
+    if (marker && window.ymaps && Number.isFinite(Number(lat)) && Number.isFinite(Number(lon))) {
+      marker.geometry.setCoordinates([Number(lat), Number(lon)])
+      if (map) map.setCenter([Number(lat), Number(lon)])
     }
     if (yandexLink && Number.isFinite(Number(lat)) && Number.isFinite(Number(lon))) {
       yandexLink.href = 'https://yandex.ru/maps/?ll=' + Number(lon) + ',' + Number(lat) +
@@ -195,39 +197,45 @@
       })
     }, 700)
   }
-  function loadLeaflet() {
-    if (window.L) return Promise.resolve()
+  function loadYandexMaps() {
+    var key = String(window.YANDEX_MAPS_KEY || '').trim()
+    if (!key) return Promise.reject(new Error('no_key'))
+    if (window.ymaps && window.ymaps.ready) {
+      return new Promise(function (resolve) { window.ymaps.ready(resolve) })
+    }
     return new Promise(function (resolve, reject) {
-      var css = document.createElement('link')
-      css.rel = 'stylesheet'
-      css.href = new URL('css/leaflet.css', base()).href
-      document.head.appendChild(css)
       var s = document.createElement('script')
-      s.src = new URL('js/leaflet.js', base()).href
-      s.onload = function () { resolve() }
+      s.src = 'https://api-maps.yandex.ru/2.1/?apikey=' + encodeURIComponent(key) + '&lang=ru_RU'
+      s.onload = function () {
+        if (window.ymaps && window.ymaps.ready) window.ymaps.ready(resolve)
+        else reject(new Error('ymaps'))
+      }
       s.onerror = reject
       document.head.appendChild(s)
     })
   }
   function reverseAt(lat, lon) {
-    if (marker) marker.setLatLng([lat, lon])
+    if (marker && window.ymaps) marker.geometry.setCoordinates([lat, lon])
     geo('reverse', { lat: lat, lon: lon }).then(function (d) {
       indexManual = false
       applyGeo(d, lat, lon, true)
     })
   }
   function initMap() {
-    if (map || !window.L || !mapCanvas) return
-    map = L.map(mapCanvas, { center: [55.7558, 37.6173], zoom: 12, scrollWheelZoom: false })
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19, attribution: '© OpenStreetMap'
-    }).addTo(map)
-    marker = L.circleMarker([55.7558, 37.6173], {
-      radius: 9, draggable: true, color: '#111111', weight: 2,
-      fillColor: '#FFDD00', fillOpacity: 1
-    }).addTo(map)
-    map.on('click', function (e) { reverseAt(e.latlng.lat, e.latlng.lng) })
-    marker.on('dragend', function () { var p = marker.getLatLng(); reverseAt(p.lat, p.lng) })
+    if (map || !window.ymaps || !mapCanvas) return
+    map = new ymaps.Map(mapCanvas, { center: [55.7558, 37.6173], zoom: 12, controls: ['zoomControl'] })
+    marker = new ymaps.Placemark([55.7558, 37.6173], {}, {
+      preset: 'islands#yellowDotIcon', draggable: true
+    })
+    map.geoObjects.add(marker)
+    map.events.add('click', function (e) {
+      var c = e.get('coords')
+      reverseAt(c[0], c[1])
+    })
+    marker.events.add('dragend', function () {
+      var c = marker.geometry.getCoordinates()
+      reverseAt(c[0], c[1])
+    })
   }
   if (mapToggle && mapWrap) {
     mapToggle.addEventListener('click', function () {
@@ -236,9 +244,12 @@
       mapToggle.setAttribute('aria-expanded', show ? 'true' : 'false')
       mapToggle.textContent = show ? 'Скрыть карту' : 'Выбрать адрес на карте'
       if (show) {
-        loadLeaflet().then(function () {
+        loadYandexMaps().then(function () {
           initMap()
-          if (map) setTimeout(function () { map.invalidateSize() }, 100)
+          if (map) setTimeout(function () { map.container.fitToViewport() }, 100)
+        }).catch(function () {
+          var hint = mapWrap.querySelector('.hint')
+          if (hint) hint.textContent = 'Вставьте ключ Яндекс Карт в js/maps-config.js, чтобы выбрать адрес на карте'
         })
       }
     })
