@@ -132,8 +132,6 @@
     suggestController = new AbortController()
     var qs = new URLSearchParams(params)
     qs.set('mode', mode)
-    var key = String(window.YANDEX_MAPS_KEY || '').trim()
-    if (key) qs.set('key', key)
     return fetch(GEO_ENDPOINT + '?' + qs.toString(), { signal: suggestController.signal })
       .then(function (r) { return r.json() })
       .catch(function () { return { ok: false } })
