@@ -2,6 +2,7 @@
 (function () {
   var KEY = 'oglu-cart'
   var products = {}
+  var details = {}
   var local = null
 
   function base() {
@@ -18,12 +19,21 @@
   function loadProducts(cb) {
     if (Object.keys(products).length) return cb(products)
     loadLocal().then(function (r) { return r && r.json() }).then(function (d) {
-      if (d) (d.products || []).forEach(function (p) { products[p.id.toLowerCase()] = p })
+      if (d) {
+        (d.products || []).forEach(function (p) { products[p.id.toLowerCase()] = p })
+        ;(d.details || []).forEach(function (p) { details[p.id.toLowerCase()] = p })
+      }
       cb(products)
     }).catch(function () { cb(products) })
   }
+  function syncDetails() {
+    if (window.__shopData && window.__shopData.details) {
+      ;(window.__shopData.details || []).forEach(function (p) { details[p.id.toLowerCase()] = p })
+    }
+  }
   window.addEventListener('shop:ready', function (e) {
     products = e.detail.products || products
+    syncDetails()
     render()
   })
 
@@ -43,13 +53,18 @@
     window.dispatchEvent(new Event('cart:change'))
     render()
   }
+  function find(id) {
+    syncDetails()
+    var k = String(id || '').toLowerCase()
+    return products[k] || details[k] || null
+  }
   function title(id) {
-    var p = products[id.toLowerCase()]
+    var p = find(id)
     return p ? p.name.toUpperCase() : id.toUpperCase()
   }
   function unit(id) {
-    var p = products[id.toLowerCase()]
-    return p ? Number(p.price) || 0 : 0
+    var p = find(id)
+    return p ? Number(p.price != null ? p.price : p.price_rub) || 0 : 0
   }
   function image(id) {
     var p = products[id.toLowerCase()]
