@@ -53,6 +53,8 @@
 .address-map .hint { margin: 0; font-size: 11px }
 .index-note { margin: -8px 0 0; color: var(--muted); font-size: 11px }
 .index-note[hidden] { display: none }
+.yandex-link { display: inline-block; width: fit-content; color: var(--ink); font-size: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px }
+.yandex-link[hidden] { display: none }
 
 /* Концентрические скругления карточек и их кнопок:
    кнопка 44 px (r = 22), отступ 10 px ⇒ общий центр дуги карточки (32px, 32px) */

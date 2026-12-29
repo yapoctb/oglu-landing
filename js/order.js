@@ -24,6 +24,7 @@
   var mapToggle = modal.querySelector('[data-map-toggle]')
   var mapWrap = modal.querySelector('[data-address-map]')
   var mapCanvas = modal.querySelector('[data-address-map-canvas]')
+  var yandexLink = modal.querySelector('[data-yandex-link]')
   var suggestTimer = null
   var suggestController = null
   var map = null
@@ -159,6 +160,11 @@
       marker.setLatLng([lat, lon])
       map.panTo([lat, lon])
     }
+    if (yandexLink && Number.isFinite(Number(lat)) && Number.isFinite(Number(lon))) {
+      yandexLink.href = 'https://yandex.ru/maps/?ll=' + Number(lon) + ',' + Number(lat) +
+        '&z=16&pt=' + Number(lon) + ',' + Number(lat) + ',pm2rdm'
+      yandexLink.hidden = false
+    }
     suggest.hidden = true
   }
   function searchAddress() {
@@ -257,6 +263,7 @@
     setIndexNote('')
     if (suggest) { suggest.hidden = true; suggest.textContent = '' }
     if (mapWrap) mapWrap.hidden = true
+    if (yandexLink) yandexLink.hidden = true
     if (mapToggle) {
       mapToggle.setAttribute('aria-expanded', 'false')
       mapToggle.textContent = 'Выбрать адрес на карте'
