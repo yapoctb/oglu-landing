@@ -51,6 +51,8 @@
 .address-map[hidden] { display: none }
 .address-map-canvas { height: 240px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); z-index: 0 }
 .address-map .hint { margin: 0; font-size: 11px }
+.index-note { margin: -8px 0 0; color: var(--muted); font-size: 11px }
+.index-note[hidden] { display: none }
 
 /* Концентрические скругления карточек и их кнопок:
    кнопка 44 px (r = 22), отступ 10 px ⇒ общий центр дуги карточки (32px, 32px) */

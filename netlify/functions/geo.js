@@ -21,11 +21,19 @@ const reply = (body, status = 200, origin = '') => ({
   body: JSON.stringify(body),
 })
 
+function geoLevel(ad = {}) {
+  if (ad.house_number) return 'house'
+  if (ad.road || ad.pedestrian || ad.square || ad.residential) return 'street'
+  return 'city'
+}
 function shortAddress(ad = {}) {
   const city = ad.city || ad.town || ad.village || ad.hamlet || ad.suburb || ad.county || ad.state || ''
   const road = ad.road || ad.pedestrian || ad.square || ad.residential || ''
   const house = ad.house_number || ''
   return [city, road, house].filter(Boolean).join(', ')
+}
+function postcodeFor(ad = {}) {
+  return geoLevel(ad) === 'city' ? '' : (ad.postcode || '')
 }
 
 exports.handler = async (event) => {
@@ -63,7 +71,8 @@ exports.handler = async (event) => {
         ok: true,
         display: raw.display_name || '',
         short: shortAddress(raw.address),
-        postcode: raw.address?.postcode || '',
+        postcode: postcodeFor(raw.address),
+        level: geoLevel(raw.address),
         lat: raw.lat,
         lon: raw.lon,
       }
@@ -72,7 +81,8 @@ exports.handler = async (event) => {
         items: (Array.isArray(raw) ? raw : []).map((x) => ({
           display: x.display_name || '',
           short: shortAddress(x.address),
-          postcode: x.address?.postcode || '',
+          postcode: postcodeFor(x.address),
+          level: geoLevel(x.address),
           lat: x.lat,
           lon: x.lon,
         })),

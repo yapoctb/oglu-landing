@@ -12,6 +12,7 @@
   var itemField = form.querySelector('[name=item]')
   var itemsField = form.querySelector('[name=items]')
   var indexField = form.querySelector('[name=index]')
+  var indexNote = modal.querySelector('[data-index-note]')
   var estimate = document.getElementById('delivery-estimate')
   var massPromise = null
   var lastEstimate = ''
@@ -134,14 +135,25 @@
       .then(function (r) { return r.json() })
       .catch(function () { return { ok: false } })
   }
+  function setIndexNote(text) {
+    if (!indexNote) return
+    indexNote.textContent = text || ''
+    indexNote.hidden = !text
+  }
   function applyGeo(result, lat, lon, force) {
     if (!result || result.ok === false) return
     var text = result.short || result.display || ''
     if (text && addressField) addressField.value = text
     var code = String(result.postcode || '').replace(/\D/g, '')
-    if (code.length === 6 && indexField && (force || !indexManual)) {
+    var precise = result.level === 'house' || result.level === 'street'
+    if (code.length === 6 && precise && indexField && (force || !indexManual)) {
       indexField.value = code
       refreshEstimate()
+      setIndexNote(result.level === 'house'
+        ? 'Индекс определён по дому — можно уточнить вручную'
+        : 'Индекс определён по улице — уточните по дому')
+    } else if (force) {
+      setIndexNote('Точка не привязана к дому или улице — укажите индекс вручную')
     }
     if (map && marker && lat != null && lon != null) {
       marker.setLatLng([lat, lon])
@@ -164,7 +176,7 @@
           b.appendChild(document.createTextNode(it.short || it.display))
           if (it.postcode) {
             var sm = document.createElement('small')
-            sm.textContent = 'Индекс ' + it.postcode
+            sm.textContent = 'Индекс ' + it.postcode + (it.level === 'house' ? ' · дом' : ' · улица')
             b.appendChild(sm)
           }
           b.addEventListener('click', function () {
@@ -242,6 +254,7 @@
     estimate.hidden = true
     lastEstimate = ''
     indexManual = false
+    setIndexNote('')
     if (suggest) { suggest.hidden = true; suggest.textContent = '' }
     if (mapWrap) mapWrap.hidden = true
     if (mapToggle) {
