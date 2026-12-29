@@ -254,12 +254,16 @@ async function renderComposition() {
     list.innerHTML = parts.map((p, i) => {
       const tag = DETAIL_IDS[key + ':' + p.part_key] || DETAIL_IDS[p.part_key] || ''
       const name = PART_NAMES[key + ':' + p.part_key] || PART_NAMES[p.part_key] || p.part_key
-      const dot = `<span class="composition-dot" style="background:${/^#[0-9A-Fa-f]{6}$/.test(p.color_hex || '') ? p.color_hex : '#9aa3a8'}"></span>`
-      const body = `<span class="composition-num">${String(i + 1).padStart(2, '0')}</span>${dot}<strong>${name}</strong>`
+      const color = /^#[0-9A-Fa-f]{6}$/.test(p.color_hex || '') ? p.color_hex : '#9aa3a8'
+      const stage = tag
+        ? `<span class="composition-stage model-stage" data-detail="${tag}" data-color="${color}"><canvas class="model model-drag model-wait" aria-hidden="true"></canvas></span>`
+        : '<span class="composition-stage composition-empty"></span>'
+      const body = `${stage}<strong>${name}</strong>`
       return tag
         ? `<a class="composition-item" href="../../detail/${tag}/">${body}</a>`
         : `<article class="composition-item">${body}</article>`
     }).join('')
+    list.querySelectorAll('.model-stage').forEach(observe)
   } catch { count.textContent = '' }
 }
 
