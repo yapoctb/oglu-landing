@@ -56,11 +56,11 @@
 .yandex-link { display: inline-block; width: fit-content; color: var(--ink); font-size: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px }
 .yandex-link[hidden] { display: none }
 /* Состав изделия на странице товара */
-.composition { padding-top: 8px; padding-bottom: 72px }
-.composition .section-head { margin-bottom: 18px }
-.composition-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px }
-.composition-item { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 20px; background: var(--panel); color: var(--ink); text-decoration: none }
-a.composition-item:hover { background: var(--surface) }
+.composition { padding-top: 0; padding-bottom: 48px }
+.composition .section-head { margin-bottom: 8px }
+.composition-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 }
+.composition-item { display: flex; align-items: center; gap: 10px; padding: 0; border-radius: 0; background: none; color: var(--ink); text-decoration: none }
+a.composition-item:hover { background: var(--surface); border-radius: 14px }
 .composition-stage { width: 72px; height: 72px; flex: none; border-radius: 14px; background: var(--surface); overflow: hidden; display: block; position: relative }
 .composition-stage canvas.model { width: 100%; height: 100%; display: block }
 .composition-item strong { font-size: 14px; font-weight: 700; line-height: 1.3 }

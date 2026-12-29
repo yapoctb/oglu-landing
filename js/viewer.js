@@ -321,7 +321,7 @@ async function buildAssembly(view, rawId, { hero = false, wide = false } = {}) {
 }
 
 // Отдельная деталь и набор — как в магазине.
-async function detail(view, { id, color }) {
+async function detail(view, { id, color, compact = false }) {
   const shape = await geometry(`details/${id.toLowerCase()}`)
   view.scene.clear()
   lights(view.scene, 1.9, 2.1, 1)
@@ -330,7 +330,7 @@ async function detail(view, { id, color }) {
   const camera = view.camera = new OrthographicCamera(-2, 2, 2, -2, 0.1, 100)
   camera.position.set(5, 4, 5)
   camera.lookAt(0, 0, 0)
-  camera.zoom = 0.95
+  camera.zoom = compact ? 1.15 : 0.95
   camera.updateProjectionMatrix()
   const mesh = new Mesh(shape, new MeshStandardMaterial({ color: color || '#9aa3a8', metalness: 0.05, roughness: 0.92 }))
   const size = shape.boundingBox.getSize(new Vector3())
@@ -339,7 +339,7 @@ async function detail(view, { id, color }) {
   const tilt = new Group(), spin = new Group()
   tilt.rotation.x = -Math.PI / 2
   view.scene.add(spin.add(tilt.add(mesh)))
-  centerInCard(view, camera, spin, spin.position.clone())
+  if (!compact) centerInCard(view, camera, spin, spin.position.clone())
   view.step = (delta) => { spin.rotation.y += SPIN * 2 * delta + view.turn; view.turn = 0 }
   resize(view)
   view.dirty = true
@@ -423,7 +423,7 @@ export function show(canvas, spec, { hero = false, wide = false, onstate = () =>
   view.ready = false
   view.step = null
   const task = typeof spec === 'string' ? buildAssembly(view, spec, { hero, wide })
-    : spec.kind === 'detail' ? detail(view, spec)
+    : spec.kind === 'detail' ? detail(view, { ...spec, compact: canvas.classList.contains('composition-model') })
     : spec.kind === 'kit' ? kit(view, spec.ids)
     : buildAssembly(view, spec.id, { hero, wide })
   task.then(() => {

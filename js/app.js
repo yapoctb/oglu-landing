@@ -1,5 +1,5 @@
 // Общая логика статической копии витрины: без бэкенда, данные из копии + Google-таблицы.
-import { show } from './viewer.js'
+import { show } from './viewer.js?v=2'
 import { loadShopData, applyProducts } from './data.js'
 
 const SHOP_URL = '/catalog'   // адрес интернет-магазина
@@ -256,7 +256,7 @@ async function renderComposition() {
       const name = PART_NAMES[key + ':' + p.part_key] || PART_NAMES[p.part_key] || p.part_key
       const color = /^#[0-9A-Fa-f]{6}$/.test(p.color_hex || '') ? p.color_hex : '#9aa3a8'
       const stage = tag
-        ? `<span class="composition-stage model-stage" data-detail="${tag}" data-color="${color}"><canvas class="model model-drag model-wait" aria-hidden="true"></canvas></span>`
+        ? `<span class="composition-stage model-stage" data-detail="${tag}" data-color="${color}"><canvas class="model composition-model model-drag model-wait" aria-hidden="true"></canvas></span>`
         : '<span class="composition-stage composition-empty"></span>'
       const body = `${stage}<strong>${name}</strong>`
       return tag
