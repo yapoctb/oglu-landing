@@ -39,6 +39,9 @@
 .order-hp { position:absolute; left:-9999px; width:1px; height:1px; opacity:0 }
 .order-status { min-height: 20px; background: var(--surface); color: var(--muted) }
 .order-status:empty { min-height: 0; padding: 0; background: none }
+.delivery-estimate { margin: -4px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 600 }
+.delivery-estimate small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; font-weight: 500 }
+.delivery-estimate[hidden] { display: none }
 
 /* Концентрические скругления карточек и их кнопок:
    кнопка 44 px (r = 22), отступ 10 px ⇒ общий центр дуги карточки (32px, 32px) */

@@ -160,6 +160,9 @@
     <form id="order-form" class="order-form">
       <label>Имя<input name="name" required autocomplete="name" placeholder="Как к вам обращаться"></label>
       <label>Телефон<input name="phone" required autocomplete="tel" placeholder="+7 900 000-00-00"></label>
+      <label>Индекс получателя<input name="index" required inputmode="numeric" autocomplete="postal-code" maxlength="6" pattern="[0-9]{6}" placeholder="6 цифр, например 190005"></label>
+      <label>Адрес получателя<input name="address" required autocomplete="street-address" placeholder="Город, улица, дом"></label>
+      <p class="delivery-estimate" id="delivery-estimate" hidden></p>
       <label>Комментарий<textarea name="comment" rows="2" placeholder="Необязательно"></textarea></label>
       <input class="order-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" name="item">

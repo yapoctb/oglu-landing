@@ -62,6 +62,9 @@ exports.handler = async (event) => {
   const item = String(data.item || '').trim().slice(0, 120)
   const comment = String(data.comment || '').trim().slice(0, 400)
   const items = String(data.items || '').trim().slice(0, 800)
+  const postIndex = String(data.index || '').trim().slice(0, 6)
+  const address = String(data.address || '').trim().slice(0, 300)
+  const delivery = String(data.delivery || '').trim().slice(0, 160)
   if (!name || !phone) return reply({ ok: false, error: 'fields' }, 400)
 
   const ua = String(event.headers['user-agent'] || '')
@@ -88,6 +91,9 @@ exports.handler = async (event) => {
     items ? `Состав: ${items}` : `Изделие: ${item || 'не указано'}`,
     `Имя: ${name}`,
     `Телефон: ${phone}`,
+    postIndex ? `Индекс: ${postIndex}` : '',
+    address ? `Адрес: ${address}` : '',
+    delivery ? `Доставка: ${delivery}` : '',
     comment ? `Комментарий: ${comment}` : '',
     `Устройство: ${device}`,
     `IP: ${ip}${city ? ` (${city})` : ''}`,
