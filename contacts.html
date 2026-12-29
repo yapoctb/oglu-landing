@@ -17,7 +17,7 @@
   <link rel="preload" href="fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/app.css">
-  <link rel="stylesheet" href="css/landing-extra.css">
+  <link rel="stylesheet" href="css/landing-extra.css?v=2">
   <script type="importmap">
     { "imports": { "three": "./js/three.module.js", "three/addons/": "./js/addons/" } }
   </script>
@@ -61,6 +61,12 @@
       <label>Телефон<input name="phone" required autocomplete="tel" placeholder="+7 900 000-00-00"></label>
       <label>Индекс получателя<input name="index" required inputmode="numeric" autocomplete="postal-code" maxlength="6" pattern="[0-9]{6}" placeholder="6 цифр, например 190005"></label>
       <label>Адрес получателя<input name="address" required autocomplete="street-address" placeholder="Город, улица, дом"></label>
+      <div class="address-suggest" data-address-suggest hidden></div>
+      <button class="btn quiet" type="button" data-map-toggle aria-expanded="false">Выбрать адрес на карте</button>
+      <div class="address-map" data-address-map hidden>
+        <div class="address-map-canvas" data-address-map-canvas></div>
+        <p class="hint">Нажмите на карту или перетащите метку — подставим адрес и индекс</p>
+      </div>
       <p class="delivery-estimate" id="delivery-estimate" hidden></p>
       <label>Комментарий<textarea name="comment" rows="2" placeholder="Необязательно"></textarea></label>
       <input class="order-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -71,7 +77,7 @@
     </form>
   </div>
 </div>
-<script src="js/order.js"></script>
+<script src="js/order.js?v=3"></script>
 <footer class="site-footer"><div class="wrap">
   <p>ОГЛУШАЮЩИЙ ВЗРЫВ · изделия для страйкбола</p>
   <nav aria-label="Внизу страницы">

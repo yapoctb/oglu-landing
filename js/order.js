@@ -17,6 +17,17 @@
   var lastEstimate = ''
   var timer = null
   var controller = null
+  var GEO_ENDPOINT = 'https://oglu-order-api.netlify.app/.netlify/functions/geo'
+  var addressField = form.querySelector('[name=address]')
+  var suggest = modal.querySelector('[data-address-suggest]')
+  var mapToggle = modal.querySelector('[data-map-toggle]')
+  var mapWrap = modal.querySelector('[data-address-map]')
+  var mapCanvas = modal.querySelector('[data-address-map-canvas]')
+  var suggestTimer = null
+  var suggestController = null
+  var map = null
+  var marker = null
+  var indexManual = false
 
   function base() {
     var brand = document.querySelector('.brand')
@@ -105,7 +116,113 @@
     indexField.addEventListener('input', function () {
       var digits = String(indexField.value).replace(/\D/g, '').slice(0, 6)
       if (indexField.value !== digits) indexField.value = digits
+      indexManual = true
       refreshEstimate()
+    })
+  }
+  if (addressField) {
+    addressField.addEventListener('input', function () { searchAddress() })
+    addressField.addEventListener('blur', function () { setTimeout(function () { suggest.hidden = true }, 200) })
+  }
+
+  function geo(mode, params) {
+    if (suggestController) suggestController.abort()
+    suggestController = new AbortController()
+    var qs = new URLSearchParams(params)
+    qs.set('mode', mode)
+    return fetch(GEO_ENDPOINT + '?' + qs.toString(), { signal: suggestController.signal })
+      .then(function (r) { return r.json() })
+      .catch(function () { return { ok: false } })
+  }
+  function applyGeo(result, lat, lon, force) {
+    if (!result || result.ok === false) return
+    var text = result.short || result.display || ''
+    if (text && addressField) addressField.value = text
+    var code = String(result.postcode || '').replace(/\D/g, '')
+    if (code.length === 6 && indexField && (force || !indexManual)) {
+      indexField.value = code
+      refreshEstimate()
+    }
+    if (map && marker && lat != null && lon != null) {
+      marker.setLatLng([lat, lon])
+      map.panTo([lat, lon])
+    }
+    suggest.hidden = true
+  }
+  function searchAddress() {
+    clearTimeout(suggestTimer)
+    var q = addressField ? addressField.value.trim() : ''
+    if (!suggest) return
+    if (q.length < 4) { suggest.hidden = true; return }
+    suggestTimer = setTimeout(function () {
+      geo('search', { q: q }).then(function (d) {
+        suggest.textContent = ''
+        var items = (d && d.items) || []
+        items.slice(0, 4).forEach(function (it) {
+          var b = document.createElement('button')
+          b.type = 'button'
+          b.appendChild(document.createTextNode(it.short || it.display))
+          if (it.postcode) {
+            var sm = document.createElement('small')
+            sm.textContent = 'Индекс ' + it.postcode
+            b.appendChild(sm)
+          }
+          b.addEventListener('click', function () {
+            indexManual = false
+            applyGeo(it, Number(it.lat), Number(it.lon), true)
+          })
+          suggest.appendChild(b)
+        })
+        suggest.hidden = items.length === 0
+      })
+    }, 700)
+  }
+  function loadLeaflet() {
+    if (window.L) return Promise.resolve()
+    return new Promise(function (resolve, reject) {
+      var css = document.createElement('link')
+      css.rel = 'stylesheet'
+      css.href = new URL('css/leaflet.css', base()).href
+      document.head.appendChild(css)
+      var s = document.createElement('script')
+      s.src = new URL('js/leaflet.js', base()).href
+      s.onload = function () { resolve() }
+      s.onerror = reject
+      document.head.appendChild(s)
+    })
+  }
+  function reverseAt(lat, lon) {
+    if (marker) marker.setLatLng([lat, lon])
+    geo('reverse', { lat: lat, lon: lon }).then(function (d) {
+      indexManual = false
+      applyGeo(d, lat, lon, true)
+    })
+  }
+  function initMap() {
+    if (map || !window.L || !mapCanvas) return
+    map = L.map(mapCanvas, { center: [55.7558, 37.6173], zoom: 12, scrollWheelZoom: false })
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, attribution: '© OpenStreetMap'
+    }).addTo(map)
+    marker = L.circleMarker([55.7558, 37.6173], {
+      radius: 9, draggable: true, color: '#111111', weight: 2,
+      fillColor: '#FFDD00', fillOpacity: 1
+    }).addTo(map)
+    map.on('click', function (e) { reverseAt(e.latlng.lat, e.latlng.lng) })
+    marker.on('dragend', function () { var p = marker.getLatLng(); reverseAt(p.lat, p.lng) })
+  }
+  if (mapToggle && mapWrap) {
+    mapToggle.addEventListener('click', function () {
+      var show = mapWrap.hidden
+      mapWrap.hidden = !show
+      mapToggle.setAttribute('aria-expanded', show ? 'true' : 'false')
+      mapToggle.textContent = show ? 'Скрыть карту' : 'Выбрать адрес на карте'
+      if (show) {
+        loadLeaflet().then(function () {
+          initMap()
+          if (map) setTimeout(function () { map.invalidateSize() }, 100)
+        })
+      }
     })
   }
 
@@ -124,6 +241,13 @@
     status.textContent = ''
     estimate.hidden = true
     lastEstimate = ''
+    indexManual = false
+    if (suggest) { suggest.hidden = true; suggest.textContent = '' }
+    if (mapWrap) mapWrap.hidden = true
+    if (mapToggle) {
+      mapToggle.setAttribute('aria-expanded', 'false')
+      mapToggle.textContent = 'Выбрать адрес на карте'
+    }
     modal.hidden = false
     var first = form.querySelector('[name=name]')
     if (first) setTimeout(function () { first.focus() }, 50)

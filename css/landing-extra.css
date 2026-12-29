@@ -42,6 +42,15 @@
 .delivery-estimate { margin: -4px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 600 }
 .delivery-estimate small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; font-weight: 500 }
 .delivery-estimate[hidden] { display: none }
+.address-suggest { display: grid; gap: 4px; margin: -6px 0 0 }
+.address-suggest[hidden] { display: none }
+.address-suggest button { text-align: left; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); padding: 8px 10px; font: 500 12px/1.35 inherit; cursor: pointer }
+.address-suggest button:hover, .address-suggest button:focus-visible { border-color: var(--accent); outline: none }
+.address-suggest small { display: block; color: var(--muted); font-size: 10px }
+.address-map { display: grid; gap: 6px }
+.address-map[hidden] { display: none }
+.address-map-canvas { height: 240px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); z-index: 0 }
+.address-map .hint { margin: 0; font-size: 11px }
 
 /* Концентрические скругления карточек и их кнопок:
    кнопка 44 px (r = 22), отступ 10 px ⇒ общий центр дуги карточки (32px, 32px) */
