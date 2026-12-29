@@ -178,7 +178,7 @@ function renderDetails() {
     const title = d.name.toUpperCase()
     const size = d.size || (d.size_x && `${d.size_x} × ${d.size_y} × ${d.size_z}`)
     const fields = [
-      ['Наличие', 'Печатаем под заказ'],
+      ['Наличие', d.stock != null && Number.isFinite(Number(d.stock)) ? `${Math.round(Number(d.stock))} шт` : 'Печатаем под заказ'],
       ['Размер', size && `${size} мм`],
       ['Масса', d.petg_mass_g && `${d.petg_mass_g} г`],
     ].filter(([, v]) => v)

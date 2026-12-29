@@ -97,8 +97,11 @@ export async function loadShopData() {
         if (row.size) (detail || {}).size = row.size
         const mass = num(row.mass)
         if (mass != null) (detail || {}).petg_mass_g = mass
+        const stock = num(row.stock)
+        if (stock != null) (detail || {}).stock = Math.round(stock)
         if (!detail) {
-          details.push({ id: '', name: row.name, price_rub: price ?? 0, size: row.size, petg_mass_g: mass ?? 0 })
+          details.push({ id: '', name: row.name, price_rub: price ?? 0, size: row.size,
+            petg_mass_g: mass ?? 0, stock: stock != null ? Math.round(stock) : 20 })
         }
         continue
       }
