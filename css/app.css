@@ -7,14 +7,14 @@
 :root {
   --accent: #8bbf00; --accent-hover: #a3dc0b; --on-accent: #111510;
   --ink: #111510; --muted: #59624f; --line: #c9d3c2; --panel: #f6f9f2; --surface: #e9ede6;
-  --header: rgb(255 255 255 / .92); --bad: #b3261e;
+  --header: rgb(255 255 255 / .92); --bad: #b3261e; --detail-card: #e2e8dc;
   --radius: 18px;
   color-scheme: light;
 }
 [data-theme='dark'] {
   --accent: #d6ff00; --accent-hover: #e6ff66;
   --ink: #f2f7ee; --muted: #94a18f; --line: #2a3528; --panel: #161c15; --surface: #080b08;
-  --header: rgb(18 23 18 / .92); --bad: #ff8a80;
+  --header: rgb(18 23 18 / .92); --bad: #ff8a80; --detail-card: #222c20;
   color-scheme: dark;
 }
 
@@ -156,6 +156,21 @@ textarea { resize: vertical }
 .card-bottom .btn { padding: 8px 11px; font-size: 14px; white-space: nowrap }
 .card-more { position: absolute; inset: 0 0 var(--bottom); display: grid; gap: 12px; align-content: start; padding: 20px; background: var(--panel); overflow: auto; font-size: 15px; line-height: 1.4 }
 .card-more dt { color: var(--muted); font-size: 13px; font-weight: 600 }
+/* Каталог составляющих: квадратные карточки, контрастнее фон, круглая кнопка «+». */
+.details-grid { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)) }
+.details-grid .product-card { aspect-ratio: 1; --title: 44px; --bottom: 54px; background: var(--detail-card) }
+.details-grid .card-more { background: var(--detail-card) }
+.details-grid .card-title { font-size: clamp(12px, (100cqw - 66px) / var(--letters) / .76, 28px) }
+.detail-add {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--accent); color: var(--on-accent);
+  font-size: 28px; font-weight: 600; line-height: 1; display: grid; place-items: center;
+  box-shadow: 0 6px 16px rgb(17 21 16 / .18);
+  transition: transform .15s ease, background .15s ease;
+}
+.detail-add:hover { background: var(--accent-hover); transform: scale(1.06) }
+.detail-add:active { transform: scale(.94) }
 .model { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain }
 .model-drag { touch-action: pan-y; cursor: grab }
 .model-drag:active { cursor: grabbing }

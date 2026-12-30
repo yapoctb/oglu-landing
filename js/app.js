@@ -152,7 +152,7 @@ document.addEventListener('click', (e) => {
 
 // Карточки вкладок «Детали» и «Наборы» — те же классы, что в Catalog.svelte.
 const money = (v) => `${Number(v).toLocaleString('ru-RU')} ₽`
-function cardShell(id, title, price, fields, specAttrs, preview, link) {
+function cardShell(id, title, price, fields, specAttrs, preview, link, addRound) {
   return `<article class="product-card" style="--letters:${title.length}">
     <div class="card-view">
       <div class="model-stage" ${specAttrs} data-hover=".product-card">
@@ -160,12 +160,13 @@ function cardShell(id, title, price, fields, specAttrs, preview, link) {
         <canvas class="model model-drag model-wait" aria-hidden="true"></canvas>
       </div>
     </div>
+    ${addRound ? `<button class="detail-add" type="button" data-add="${id}" data-add-name="${title}" aria-label="Добавить ${title} в корзину">+</button>` : ''}
     <h3 class="card-title">${link ? `<a href="${link}">${title}</a>` : title}</h3>
     <div class="card-more" hidden>${fields.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</div>
     <div class="card-bottom">
       <div class="card-price">${price}</div>
       <button class="btn quiet" type="button" data-more aria-expanded="false" aria-label="Подробнее: ${title}">Подробнее</button>
-      <button class="btn primary" type="button" data-add="${id}" data-add-name="${title}">В корзину</button>
+      ${addRound ? '' : `<button class="btn primary" type="button" data-add="${id}" data-add-name="${title}">В корзину</button>`}
     </div>
   </article>`
 }
@@ -184,7 +185,7 @@ function renderDetails() {
     ].filter(([, v]) => v)
     return cardShell(d.id, title, d.price_rub > 0 ? money(d.price_rub) : 'Нет цены', fields,
       d.id ? `data-detail="${d.id}" data-color="${d.color || '#9aa3a8'}"` : '', d.id ? `${PREVIEWS}${d.id}.webp` : '',
-      d.id ? `detail/${encodeURIComponent(d.id)}/` : '')
+      d.id ? `detail/${encodeURIComponent(d.id)}/` : '', true)
   }).join('')
   panel.querySelectorAll('.model-stage').forEach(observe)
 }
