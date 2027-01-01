@@ -65,7 +65,7 @@
 .composition .section-head { margin: 0 }
 .composition-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0 }
 .composition-item { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; padding: 0; background: none; overflow: hidden }
-.composition-stage { position: relative; width: 112px; height: 112px; aspect-ratio: 1; flex: none; border-radius: 32px; background: var(--detail-card); overflow: hidden; display: block }
+.composition-stage { position: relative; width: 112px; height: 112px; aspect-ratio: 1; flex: none; border-radius: 32px; background: color-mix(in srgb, var(--ink) 10%, var(--surface)); overflow: hidden; display: block }
 .composition-stage canvas.model { width: 100%; height: 100%; display: block }
 .composition-item strong { font-size: 13px; font-weight: 700; line-height: 1.2; text-align: center }
 /* Контур модели r=32, кнопка 44 (r=22) с отступом 10 ⇒ общий центр дуги (32, 32) */
