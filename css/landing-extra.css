@@ -58,12 +58,15 @@
 /* Состав изделия на странице товара */
 .composition { padding-top: 0; padding-bottom: 48px }
 .composition .section-head { margin-bottom: 8px }
-.composition-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 }
-.composition-item { display: flex; align-items: center; gap: 10px; padding: 0; border-radius: 0; background: none; color: var(--ink); text-decoration: none }
-a.composition-item:hover { background: var(--surface); border-radius: 14px }
-.composition-stage { width: 72px; height: 72px; flex: none; border-radius: 14px; background: var(--surface); overflow: hidden; display: block; position: relative }
+.composition-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 0 }
+.composition-item { position: relative; aspect-ratio: 1; background: var(--panel); overflow: hidden }
+.composition-open { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 100%; padding: 16px; color: var(--ink); text-decoration: none; text-align: center }
+a.composition-open:hover { background: var(--surface) }
+.composition-stage { width: 100%; max-width: 108px; aspect-ratio: 1; flex: none; border-radius: 14px; background: var(--surface); overflow: hidden; display: block; position: relative }
 .composition-stage canvas.model { width: 100%; height: 100%; display: block }
-.composition-item strong { font-size: 14px; font-weight: 700; line-height: 1.3 }
+.composition-item strong { font-size: 14px; font-weight: 700; line-height: 1.25 }
+.composition-add { position: absolute; top: 10px; right: 10px; z-index: 2; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: var(--accent); font-size: 24px; line-height: 1; display: grid; place-items: center; cursor: pointer }
+.composition-add:hover { transform: scale(1.08) }
 
 /* Концентрические скругления карточек и их кнопок:
    кнопка 44 px (r = 22), отступ 10 px ⇒ общий центр дуги карточки (32px, 32px) */

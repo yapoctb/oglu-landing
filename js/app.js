@@ -259,10 +259,11 @@ async function renderComposition() {
       const stage = tag
         ? `<span class="composition-stage model-stage" data-detail="${tag}" data-color="${color}"><canvas class="model composition-model model-drag model-wait" aria-hidden="true"></canvas></span>`
         : '<span class="composition-stage composition-empty"></span>'
-      const body = `${stage}<strong>${name}</strong>`
+      const body = `<a class="composition-open" href="../../detail/${tag}/">${stage}<strong>${name}</strong></a>` +
+        `<button class="composition-add" type="button" data-add="${tag}" data-add-name="${name}" aria-label="Добавить ${name} в корзину">+</button>`
       return tag
-        ? `<a class="composition-item" href="../../detail/${tag}/">${body}</a>`
-        : `<article class="composition-item">${body}</article>`
+        ? `<article class="composition-item">${body}</article>`
+        : `<article class="composition-item"><span class="composition-open">${stage}<strong>${name}</strong></span></article>`
     }).join('')
     list.querySelectorAll('.model-stage').forEach(observe)
   } catch { count.textContent = '' }
