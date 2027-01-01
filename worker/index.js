@@ -34,7 +34,7 @@ export default {
     if (!name || !phone) return json({ ok: false, error: 'fields' }, 400)
 
     const text = [
-      '🛒 Новый заказ с сайта',
+      '🖨️ Новая заявка на печать с сайта',
       `Изделие: ${item || 'не указано'}`,
       `Имя: ${name}`,
       `Телефон: ${phone}`,

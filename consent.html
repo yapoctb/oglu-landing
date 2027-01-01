@@ -22,7 +22,7 @@
     { "imports": { "three": "./js/three.module.js", "three/addons/": "./js/addons/" } }
   </script>
   <script src="js/telegram.js"></script>
-  <script src="js/cart.js?v=2"></script>
+  <script src="js/cart.js?v=4"></script>
   <script>
     (function () {
       var saved = localStorage.getItem('site-theme')
@@ -37,7 +37,7 @@
     <nav class="site-nav" aria-label="Разделы"><a href="index.html">Каталог</a><a href="/vizitka.html">Визитка</a><a href="contacts.html">Контакты</a></nav>
     <div class="header-actions">
       <button class="round theme-toggle" type="button" aria-label="Переключить тему">☾</button>
-      <a class="cart-link" href="/cart.html" aria-label="Корзина, товаров: 0"><span>Корзина</span><b class="cart-badge">0</b></a>
+      <a class="cart-link" href="/cart.html" aria-label="Заявка, позиций: 0"><span>Заявка</span><b class="cart-badge">0</b></a>
       <button class="round menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu">☰</button>
     </div>
   </div>
@@ -45,11 +45,11 @@
 </header>
 <main class="wrap page text-page" tabindex="-1">
   <h1>Согласие на обработку персональных данных</h1>
-  <p>Отмечая согласие при оформлении заказа или регистрации, я свободно, своей волей и в своём интересе разрешаю оператору обрабатывать мои персональные данные.</p>
+  <p>Отмечая согласие при отправке заявки на печать, я свободно, своей волей и в своём интересе разрешаю оператору обрабатывать мои персональные данные.</p>
   <ul>
     <li><strong>Оператор:</strong> владелец магазина «Оглушающий взрыв».</li>
-    <li><strong>Данные:</strong> имя, телефон, email, адрес доставки, комментарий к заказу, состав и история заказов, IP-адрес.</li>
-    <li><strong>Цель:</strong> принять и выполнить заказ, связаться со мной, доставить покупку, вести личный кабинет.</li>
+    <li><strong>Данные:</strong> имя, телефон, email, адрес доставки, комментарий к заявке, перечень и история заявок, IP-адрес.</li>
+    <li><strong>Цель:</strong> принять заявку на печать, напечатать модель по индивидуальному заказу, связаться со мной и доставить готовую модель.</li>
     <li><strong>Действия:</strong> сбор, запись, хранение, уточнение, использование, передача службе доставки, удаление. С помощью компьютера и без него.</li>
     <li><strong>Срок:</strong> пока данные нужны для этих целей или пока я не отзову согласие.</li>
   </ul>
@@ -59,7 +59,7 @@
 <div class="order-modal" id="order-modal" hidden>
   <div class="order-backdrop" data-order-close></div>
   <div class="panel order-box" role="dialog" aria-modal="true" aria-labelledby="order-title">
-    <div class="order-head"><h2 id="order-title">Заказать изделие</h2><button class="round" type="button" data-order-close aria-label="Закрыть">✕</button></div>
+    <div class="order-head"><h2 id="order-title">Заявка на печать</h2><button class="round" type="button" data-order-close aria-label="Закрыть">✕</button></div>
     <form id="order-form" class="order-form">
       <label>Имя<input name="name" required autocomplete="name" placeholder="Как к вам обращаться"></label>
       <label>Телефон<input name="phone" required autocomplete="tel" placeholder="+7 900 000-00-00"></label>
@@ -78,19 +78,19 @@
       <input class="order-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" name="item">
       <input type="hidden" name="items">
-      <button class="btn primary wide" type="submit">Отправить заказ</button>
+      <button class="btn primary wide" type="submit">Отправить заявку</button>
       <p class="hint order-status" role="status"></p>
     </form>
   </div>
 </div>
 <script src="js/maps-config.js?v=2"></script>
-<script src="js/order.js?v=7"></script>
+<script src="js/order.js?v=8"></script>
 <footer class="site-footer"><div class="wrap">
-  <p>ОГЛУШАЮЩИЙ ВЗРЫВ · изделия для страйкбола</p>
+  <p>ОГЛУШАЮЩИЙ ВЗРЫВ · 3D-печать под заказ</p>
   <nav aria-label="Внизу страницы">
     <a data-shop href="index.html">Каталог</a><a href="/vizitka.html">Визитка</a><a href="contacts.html">Контакты</a><a href="privacy.html">Обработка данных</a>
   </nav>
 </div></footer>
-<script type="module" src="js/app.js?v=12"></script>
+<script type="module" src="js/app.js?v=15"></script>
 </body>
 </html>

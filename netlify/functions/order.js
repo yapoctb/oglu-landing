@@ -1,4 +1,4 @@
-// Приём заказов с сайта → личка в Telegram (Netlify Functions).
+// Приём заявок на печать с сайта → личка в Telegram (Netlify Functions).
 const CHAT_ID = '518750170'
 const CORS = {
   'Access-Control-Allow-Origin': 'https://xn--80afqehq1b2bk3c.xn--p1ai',
@@ -12,7 +12,7 @@ const reply = (body, status = 200) => ({
   body: JSON.stringify(body),
 })
 
-// Простой лимит на инстансе функции: не чаще 1 заказа в 10 сек и не больше 3 в минуту с одного IP.
+// Простой лимит на инстансе функции: не чаще 1 заявки в 10 сек и не больше 3 в минуту с одного IP.
 const hits = new Map()
 function limited(ip) {
   const now = Date.now()
@@ -87,8 +87,8 @@ exports.handler = async (event) => {
   }
 
   const text = [
-    '🛒 Новый заказ с сайта',
-    items ? `Состав: ${items}` : `Изделие: ${item || 'не указано'}`,
+    '🖨️ Новая заявка на печать с сайта',
+    items ? `Модели: ${items}` : `Модель: ${item || 'не указано'}`,
     `Имя: ${name}`,
     `Телефон: ${phone}`,
     postIndex ? `Индекс: ${postIndex}` : '',

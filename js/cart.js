@@ -1,4 +1,4 @@
-// Корзина лендинга: хранится в sessionStorage (переживает переходы и перезагрузку в этой вкладке).
+// Заявка на печать лендинга: хранится в sessionStorage (переживает переходы и перезагрузку в этой вкладке).
 (function () {
   var KEY = 'oglu-cart'
   var products = {}
@@ -108,7 +108,7 @@
     var cart = read()
     cart[id] = Math.min(99, (cart[id] || 0) + (Number(qty) || 1))
     write(cart)
-    toast((label || title(id)) + ' в корзине')
+    toast((label || title(id)) + ' в заявке')
   }
   function set(id, qty) {
     var cart = read()
@@ -127,9 +127,9 @@
   function renderBadge() {
     var n = count()
     document.querySelectorAll('.cart-badge').forEach(function (b) { b.textContent = n })
-    document.querySelectorAll('.cart-link').forEach(function (a) { a.setAttribute('aria-label', 'Корзина, товаров: ' + n) })
+    document.querySelectorAll('.cart-link').forEach(function (a) { a.setAttribute('aria-label', 'Заявка, позиций: ' + n) })
     document.querySelectorAll('[data-cart-count]').forEach(function (p) {
-      p.textContent = n ? n + (n === 1 ? ' товар' : (n < 5 ? ' товара' : ' товаров')) : ''
+      p.textContent = n ? n + (n === 1 ? ' модель' : (n < 5 ? ' модели' : ' моделей')) : ''
     })
   }
   function renderCartPage() {
@@ -142,7 +142,7 @@
     list.innerHTML = rows.map(function (x) {
       return '<li>' +
         (x.image ? '<img class="cart-thumb" src="' + x.image + '" alt="">' : '<div class="cart-thumb">' + x.name.slice(0, 2) + '</div>') +
-        '<div class="cart-name">' + x.name + '<small>' + money(x.price) + ' / шт</small></div>' +
+        '<div class="cart-name">' + x.name + '<small>' + money(x.price) + ' за печать</small></div>' +
         '<div class="cart-qty"><button type="button" data-qty="-1" data-id="' + x.id + '" aria-label="Уменьшить">−</button>' +
         '<input type="number" min="1" max="99" value="' + x.qty + '" data-qty-input="' + x.id + '" aria-label="Количество">' +
         '<button type="button" data-qty="1" data-id="' + x.id + '" aria-label="Увеличить">+</button></div>' +

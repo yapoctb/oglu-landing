@@ -22,7 +22,7 @@
     { "imports": { "three": "./js/three.module.js", "three/addons/": "./js/addons/" } }
   </script>
   <script src="js/telegram.js"></script>
-  <script src="js/cart.js?v=2"></script>
+  <script src="js/cart.js?v=4"></script>
   <script>
     (function () {
       var saved = localStorage.getItem('site-theme')
@@ -37,7 +37,7 @@
     <nav class="site-nav" aria-label="Разделы"><a href="index.html">Каталог</a><a href="/vizitka.html">Визитка</a><a href="contacts.html">Контакты</a></nav>
     <div class="header-actions">
       <button class="round theme-toggle" type="button" aria-label="Переключить тему">☾</button>
-      <a class="cart-link" href="/cart.html" aria-label="Корзина, товаров: 0"><span>Корзина</span><b class="cart-badge">0</b></a>
+      <a class="cart-link" href="/cart.html" aria-label="Заявка, позиций: 0"><span>Заявка</span><b class="cart-badge">0</b></a>
       <button class="round menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu">☰</button>
     </div>
   </div>
@@ -45,27 +45,27 @@
 </header>
 <main class="wrap page text-page" tabindex="-1">
   <h1>Политика обработки персональных данных</h1>
-  <p>Продавец и оператор данных: владелец магазина «Оглушающий взрыв». Связаться с ним: <a href="https://t.me/o83pb18" target="_blank" rel="noopener">@o83pb18</a> в Телеграме.</p>
+  <p>Исполнитель и оператор данных: владелец сервиса 3D-печати «Оглушающий взрыв». Связаться с ним: <a href="https://t.me/o83pb18" target="_blank" rel="noopener">@o83pb18</a> в Телеграме.</p>
   <h2>Что мы собираем</h2>
   <ul>
-    <li>Из заказа: имя, телефон, состав заказа, а также email, адрес доставки и комментарий, если вы их указали.</li>
+    <li>Из заявки на печать: имя, телефон, перечень моделей, а также email, адрес доставки и комментарий, если вы их указали.</li>
     <li>Из аккаунта: email, имя, сохранённые адреса и пароль. Пароль хранится в виде, из которого его нельзя прочитать.</li>
-    <li>IP-адрес при входе и оформлении: он нужен, чтобы защитить магазин от подбора паролей и ложных заказов.</li>
+    <li>IP-адрес при входе и оформлении: он нужен, чтобы защитить магазин от подбора паролей и ложных заявок.</li>
   </ul>
   <h2>Зачем</h2>
-  <p>Чтобы принять заказ, связаться с вами, передать или отправить покупку и показать историю заказов в кабинете. Рекламу мы по этим данным не рассылаем.</p>
+  <p>Чтобы принять заявку, связаться с вами, напечатать и отправить модель, а также показать историю заявок. Рекламу мы по этим данным не рассылаем.</p>
   <h2>Кому передаём</h2>
   <p>Службе доставки, если вы её выбрали: имя, телефон и адрес. Больше никому, кроме случаев, когда этого требует закон.</p>
   <h2>Cookie</h2>
-  <p>Магазин ставит одну cookie: по ней он узнаёт вашу корзину и вход. Счётчиков посещений и рекламных cookie нет. Тема оформления и контакты для следующего заказа хранятся только в вашем браузере.</p>
+  <p>Сервис ставит одну cookie: по ней он узнаёт вашу заявку и вход. Счётчиков посещений и рекламных cookie нет. Тема оформления и контакты для следующей заявки хранятся только в вашем браузере.</p>
   <h2>Сколько храним и как удалить</h2>
-  <p>Данные заказа хранятся, пока он выполняется и пока это нужно для учёта. Вы можете узнать, что мы о вас храним, исправить это, отозвать согласие или попросить всё удалить: напишите <a href="https://t.me/o83pb18" target="_blank" rel="noopener">@o83pb18</a>.</p>
+  <p>Данные заявки хранятся, пока он выполняется и пока это нужно для учёта. Вы можете узнать, что мы о вас храним, исправить это, отозвать согласие или попросить всё удалить: напишите <a href="https://t.me/o83pb18" target="_blank" rel="noopener">@o83pb18</a>.</p>
   <p><a href="consent.html">Текст согласия на обработку персональных данных</a></p>
 </main>
 <div class="order-modal" id="order-modal" hidden>
   <div class="order-backdrop" data-order-close></div>
   <div class="panel order-box" role="dialog" aria-modal="true" aria-labelledby="order-title">
-    <div class="order-head"><h2 id="order-title">Заказать изделие</h2><button class="round" type="button" data-order-close aria-label="Закрыть">✕</button></div>
+    <div class="order-head"><h2 id="order-title">Заявка на печать</h2><button class="round" type="button" data-order-close aria-label="Закрыть">✕</button></div>
     <form id="order-form" class="order-form">
       <label>Имя<input name="name" required autocomplete="name" placeholder="Как к вам обращаться"></label>
       <label>Телефон<input name="phone" required autocomplete="tel" placeholder="+7 900 000-00-00"></label>
@@ -84,19 +84,19 @@
       <input class="order-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" name="item">
       <input type="hidden" name="items">
-      <button class="btn primary wide" type="submit">Отправить заказ</button>
+      <button class="btn primary wide" type="submit">Отправить заявку</button>
       <p class="hint order-status" role="status"></p>
     </form>
   </div>
 </div>
 <script src="js/maps-config.js?v=2"></script>
-<script src="js/order.js?v=7"></script>
+<script src="js/order.js?v=8"></script>
 <footer class="site-footer"><div class="wrap">
-  <p>ОГЛУШАЮЩИЙ ВЗРЫВ · изделия для страйкбола</p>
+  <p>ОГЛУШАЮЩИЙ ВЗРЫВ · 3D-печать под заказ</p>
   <nav aria-label="Внизу страницы">
     <a data-shop href="index.html">Каталог</a><a href="/vizitka.html">Визитка</a><a href="contacts.html">Контакты</a><a href="privacy.html">Обработка данных</a>
   </nav>
 </div></footer>
-<script type="module" src="js/app.js?v=12"></script>
+<script type="module" src="js/app.js?v=15"></script>
 </body>
 </html>

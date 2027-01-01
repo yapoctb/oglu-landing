@@ -1,6 +1,6 @@
 // Общая логика статической копии витрины: без бэкенда, данные из копии + Google-таблицы.
 import { show } from './viewer.js?v=2'
-import { loadShopData, applyProducts } from './data.js'
+import { loadShopData, applyProducts } from './data.js?v=3'
 
 const SHOP_URL = '/catalog'   // адрес интернет-магазина
 document.querySelectorAll('[data-shop]').forEach((a) => { a.href = SHOP_URL })
@@ -139,7 +139,7 @@ document.addEventListener('click', (e) => {
     const count = document.querySelector('[data-tab-count]')
     if (count && window.__shopData) {
       const n = key === 'products' ? Object.keys(window.__shopData.products || {}).length : (window.__shopData[key]?.length || 0)
-      const forms = { products: ['товар', 'товара', 'товаров'], details: ['деталь', 'детали', 'деталей'], sets: ['набор', 'набора', 'наборов'] }[key]
+      const forms = { products: ['модель', 'модели', 'моделей'], details: ['деталь', 'детали', 'деталей'], sets: ['набор', 'набора', 'наборов'] }[key]
       const tens = n % 100, units = n % 10
       const form = units === 1 && tens !== 11 ? forms[0] : (units >= 2 && units <= 4 && (tens < 12 || tens > 14) ? forms[1] : forms[2])
       count.textContent = `${n} ${form}`
@@ -160,13 +160,13 @@ function cardShell(id, title, price, fields, specAttrs, preview, link, addRound)
         <canvas class="model model-drag model-wait" aria-hidden="true"></canvas>
       </div>
     </div>
-    ${addRound ? `<button class="detail-add" type="button" data-add="${id}" data-add-name="${title}" aria-label="Добавить ${title} в корзину">+</button>` : ''}
+    ${addRound ? `<button class="detail-add" type="button" data-add="${id}" data-add-name="${title}" aria-label="Добавить ${title} в заявку">+</button>` : ''}
     <h3 class="card-title">${link ? `<a href="${link}">${title}</a>` : title}</h3>
     <div class="card-more" hidden>${fields.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</div>
     <div class="card-bottom">
       <div class="card-price">${price}</div>
       <button class="btn quiet" type="button" data-more aria-expanded="false" aria-label="Подробнее: ${title}">Подробнее</button>
-      ${addRound ? '' : `<button class="btn primary" type="button" data-add="${id}" data-add-name="${title}">В корзину</button>`}
+      ${addRound ? '' : `<button class="btn primary" type="button" data-add="${id}" data-add-name="${title}">В заявку</button>`}
     </div>
   </article>`
 }
@@ -179,7 +179,7 @@ function renderDetails() {
     const title = d.name.toUpperCase()
     const size = d.size || (d.size_x && `${d.size_x} × ${d.size_y} × ${d.size_z}`)
     const fields = [
-      ['Наличие', d.stock != null && Number.isFinite(Number(d.stock)) ? `${Math.round(Number(d.stock))} шт` : 'Печатаем под заказ'],
+      ['Изготовление', 'печатаем под заказ'],
       ['Размер', size && `${size} мм`],
       ['Масса', d.petg_mass_g && `${d.petg_mass_g} г`],
     ].filter(([, v]) => v)
@@ -197,7 +197,7 @@ function renderSets() {
   panel.innerHTML = list.map((s) => {
     const title = s.name.toUpperCase()
     const ids = (s.good_ids || []).filter((id) => id in IMAGES)
-    return cardShell(s.id, title, s.price > 0 ? money(s.price) : 'Цена уточняется', [['Состав', ids.join(', ')], ['Наличие', 'Собираем под заказ']],
+    return cardShell(s.id, title, s.price > 0 ? money(s.price) : 'Цена уточняется', [['Состав', ids.join(', ')], ['Изготовление', 'печатаем под заказ']],
       `data-kit="${ids.join(',')}"`, '')
   }).join('')
   panel.querySelectorAll('.model-stage').forEach(observe)
@@ -265,7 +265,7 @@ async function renderComposition() {
       const stage = tag
         ? `<span class="composition-stage model-stage" data-detail="${tag}" data-color="${color}">` +
           `<canvas class="model composition-model model-drag model-wait" aria-hidden="true"></canvas>` +
-          `<button class="composition-add" type="button" data-add="${tag}" data-add-name="${name}" aria-label="Добавить ${name} в корзину">+</button></span>`
+          `<button class="composition-add" type="button" data-add="${tag}" data-add-name="${name}" aria-label="Добавить ${name} в заявку">+</button></span>`
         : '<span class="composition-stage composition-empty"></span>'
       const body = `${stage}<strong>${name}</strong>` +
         (tag ? `<a class="composition-open" href="../../detail/${tag}/" aria-label="Открыть ${name}"></a>` : '')
@@ -298,15 +298,15 @@ async function renderUsedIn() {
         (DETAIL_IDS[key + ':' + p.part_key] || DETAIL_IDS[p.part_key] || '').toLowerCase() === id))
     const n = keys.length
     count.textContent = n
-      ? `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'изделие' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'изделия' : 'изделий'}`
-      : 'Не входит в изделия'
+      ? `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'модель' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'модели' : 'моделей'}`
+      : 'Не входит в модели'
     list.innerHTML = keys.map((key) => {
       const name = PRODUCT_NAMES[key] || key
       const slug = PRODUCT_SLUGS[key] || ''
       return `<article class="composition-item">` +
         `<span class="composition-stage model-stage" data-id="${key}" data-wide>` +
         `<canvas class="model composition-model model-drag model-wait" aria-hidden="true"></canvas>` +
-        `<button class="composition-add" type="button" data-add="${key}" data-add-name="${name}" aria-label="Добавить ${name} в корзину">+</button></span>` +
+        `<button class="composition-add" type="button" data-add="${key}" data-add-name="${name}" aria-label="Добавить ${name} в заявку">+</button></span>` +
         `<strong>${name}</strong>` +
         (slug ? `<a class="composition-open" href="../../product/${slug}/" aria-label="Открыть ${name}"></a>` : '') +
         `</article>`

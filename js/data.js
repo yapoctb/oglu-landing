@@ -122,6 +122,13 @@ export async function loadShopData() {
 
 const money = (value) => `${Number(value).toLocaleString('ru-RU')} ₽`
 
+const SAFE_DESC = {
+  'ргд-5': 'Макет акустической гранаты: печатаем под заказ из PETG. Разборный, многие детали подходят к другим моделям.',
+  'рг-42': 'Макет акустической гранаты: печатаем под заказ из PETG. Разборный, многие детали подходят к другим моделям.',
+  'вог-17': 'Макет акустической гранаты: печатаем под заказ из PETG. Разборный, многие детали подходят к другим моделям.',
+  'вог-25': 'Макет акустической гранаты: печатаем под заказ из PETG. Разборный, многие детали подходят к другим моделям.',
+  'пфм-1с': 'Макет акустической мины нажимного действия: печатаем под заказ из PETG. Разборный, работает на пистонах, многие детали подходят к другим моделям.',
+}
 export function applyProducts(products) {
   for (const scope of document.querySelectorAll('[data-product]')) {
     const p = products[scope.dataset.product.toLowerCase()]
@@ -130,15 +137,17 @@ export function applyProducts(products) {
     const write = (name, text) => { fields(name).forEach((el) => { el.textContent = text }) }
     write('price', p.price > 0 ? money(p.price) : 'Нет цены')
     const stock = Number(p.stock)
-    write('stock', `${Number.isFinite(stock) ? stock : 0} шт`)
-    write('stock-badge', stock > 0 ? 'В наличии' : 'Закончился')
+    write('stock', 'печатаем под заказ')
+    write('stock-badge', 'Печатаем под заказ')
     write('size', p.size ? `${p.size} мм` : '')
     write('mass', p.petg_mass_g != null ? `${p.petg_mass_g} г` : '')
-    write('description', p.description && p.description.toLowerCase() !== 'пока пусто' ? p.description : '')
+    const sheetDesc = p.description && p.description.toLowerCase() !== 'пока пусто' ? p.description : ''
+    const desc = SAFE_DESC[p.id.toLowerCase()] || (sheetDesc && !/печатаем под заказ/i.test(sheetDesc) ? 'Печатаем под заказ из PETG. ' + sheetDesc : sheetDesc)
+    write('description', desc)
     fields('description').forEach((el) => { if (!el.textContent) el.remove() })
     fields('size').forEach((el) => { if (!el.textContent) el.closest('div')?.remove() })
     fields('mass').forEach((el) => { if (!el.textContent) el.closest('div')?.remove() })
     const buy = scope.querySelector('[data-buy]')
-    if (buy) { buy.disabled = !(stock > 0 && p.price > 0); buy.textContent = stock > 0 ? 'Добавить и перейти в корзину' : 'Закончился' }
+    if (buy) { buy.disabled = !(p.price > 0); buy.textContent = 'Добавить в заявку' }
   }
 }

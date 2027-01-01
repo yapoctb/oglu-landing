@@ -22,7 +22,7 @@
     { "imports": { "three": "./js/three.module.js", "three/addons/": "./js/addons/" } }
   </script>
   <script src="js/telegram.js"></script>
-  <script src="js/cart.js?v=2"></script>
+  <script src="js/cart.js?v=4"></script>
   <script>
     (function () {
       var saved = localStorage.getItem('site-theme')
@@ -37,16 +37,16 @@
     <nav class="site-nav" aria-label="Разделы"><a href="index.html">Каталог</a><a href="/vizitka.html">Визитка</a><a href="contacts.html">Контакты</a></nav>
     <div class="header-actions">
       <button class="round theme-toggle" type="button" aria-label="Переключить тему">☾</button>
-      <a class="cart-link" href="/cart.html" aria-label="Корзина, товаров: 0"><span>Корзина</span><b class="cart-badge">0</b></a>
+      <a class="cart-link" href="/cart.html" aria-label="Заявка, позиций: 0"><span>Заявка</span><b class="cart-badge">0</b></a>
       <button class="round menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu">☰</button>
     </div>
   </div>
   <nav class="site-menu" id="menu" aria-label="Разделы" hidden><a href="index.html">Каталог</a><a href="/vizitka.html">Визитка</a><a href="contacts.html">Контакты</a></nav>
 </header>
 <main class="wrap page" tabindex="-1">
-  <div class="section-head"><h1>Каталог</h1><p data-tab-count>5 товаров</p></div>
+  <div class="section-head"><h1>Каталог</h1><p data-tab-count>5 моделей</p></div>
   <div class="tabs">
-    <button type="button" data-tab="products" aria-pressed="true">Товары</button>
+    <button type="button" data-tab="products" aria-pressed="true">Модели</button>
     <button type="button" data-tab="details" aria-pressed="false">Детали</button>
     <button type="button" data-tab="sets" aria-pressed="false">Наборы</button>
   </div>
@@ -61,11 +61,11 @@
     <button class="btn quiet card-explode" type="button" data-explode aria-pressed="false">Разобрать</button>
   </div>
   <h3 class="card-title"><a href="product/rgd5/">РГД-5</a></h3>
-  <div class="card-more" hidden><div><dt>Наличие</dt><dd data-field="stock">1 шт</dd></div><div><dt>Размер</dt><dd data-field="size">67.3 × 67.3 × 107.2 мм</dd></div><div><dt>Масса</dt><dd data-field="mass">56.85 г</dd></div><div><dt>Описание</dt><dd data-field="description">Многоразовая перезаряжаемая акустическая граната. Разборная, многие детали подходят к другим изделиям.</dd></div></div>
+  <div class="card-more" hidden><div><dt>Изготовление</dt><dd data-field="stock">печатаем под заказ</dd></div><div><dt>Размер</dt><dd data-field="size">67.3 × 67.3 × 107.2 мм</dd></div><div><dt>Масса</dt><dd data-field="mass">56.85 г</dd></div><div><dt>Описание</dt><dd data-field="description">Макет акустической гранаты: печатаем под заказ из PETG. Разборный, многие детали подходят к другим моделям.</dd></div></div>
   <div class="card-bottom">
     <div class="card-price" data-field="price">400 ₽</div>
     <button class="btn quiet" type="button" data-more aria-expanded="false" aria-label="Подробнее: РГД-5">Подробнее</button>
-    <button class="btn primary" type="button" data-add="ргд-5">В корзину</button>
+    <button class="btn primary" type="button" data-add="ргд-5">В заявку</button>
   </div>
 </article>
 <article class="product-card" style="--letters:5" data-product="рг-42">
@@ -77,11 +77,11 @@
     <button class="btn quiet card-explode" type="button" data-explode aria-pressed="false">Разобрать</button>
   </div>
   <h3 class="card-title"><a href="product/rg42/">РГ-42</a></h3>
-  <div class="card-more" hidden><div><dt>Наличие</dt><dd data-field="stock">2 шт</dd></div><div><dt>Размер</dt><dd data-field="size">60.6 × 60.7 × 118.9 мм</dd></div><div><dt>Масса</dt><dd data-field="mass">77.56 г</dd></div><div><dt>Описание</dt><dd data-field="description">Многоразовая перезаряжаемая акустическая граната. Разборная, многие детали подходят к другим изделиям.</dd></div></div>
+  <div class="card-more" hidden><div><dt>Изготовление</dt><dd data-field="stock">печатаем под заказ</dd></div><div><dt>Размер</dt><dd data-field="size">60.6 × 60.7 × 118.9 мм</dd></div><div><dt>Масса</dt><dd data-field="mass">77.56 г</dd></div><div><dt>Описание</dt><dd data-field="description">Макет акустической гранаты: печатаем под заказ из PETG. Разборный, многие детали подходят к другим моделям.</dd></div></div>
   <div class="card-bottom">
     <div class="card-price" data-field="price">400 ₽</div>
     <button class="btn quiet" type="button" data-more aria-expanded="false" aria-label="Подробнее: РГ-42">Подробнее</button>
-    <button class="btn primary" type="button" data-add="рг-42">В корзину</button>
+    <button class="btn primary" type="button" data-add="рг-42">В заявку</button>
   </div>
 </article>
 <article class="product-card" style="--letters:6" data-product="вог-17">
@@ -93,11 +93,11 @@
     <button class="btn quiet card-explode" type="button" data-explode aria-pressed="false">Разобрать</button>
   </div>
   <h3 class="card-title"><a href="product/vog17/">ВОГ-17</a></h3>
-  <div class="card-more" hidden><div><dt>Наличие</dt><dd data-field="stock">4 шт</dd></div><div><dt>Размер</dt><dd data-field="size">52.6 × 60.7 × 105.4 мм</dd></div><div><dt>Масса</dt><dd data-field="mass">45.35 г</dd></div><div><dt>Описание</dt><dd data-field="description">Многоразовая перезаряжаемая акустическая граната. Разборная, многие детали подходят к другим изделиям.</dd></div></div>
+  <div class="card-more" hidden><div><dt>Изготовление</dt><dd data-field="stock">печатаем под заказ</dd></div><div><dt>Размер</dt><dd data-field="size">52.6 × 60.7 × 105.4 мм</dd></div><div><dt>Масса</dt><dd data-field="mass">45.35 г</dd></div><div><dt>Описание</dt><dd data-field="description">Макет акустической гранаты: печатаем под заказ из PETG. Разборный, многие детали подходят к другим моделям.</dd></div></div>
   <div class="card-bottom">
     <div class="card-price" data-field="price">400 ₽</div>
     <button class="btn quiet" type="button" data-more aria-expanded="false" aria-label="Подробнее: ВОГ-17">Подробнее</button>
-    <button class="btn primary" type="button" data-add="вог-17">В корзину</button>
+    <button class="btn primary" type="button" data-add="вог-17">В заявку</button>
   </div>
 </article>
 <article class="product-card" style="--letters:6" data-product="вог-25">
@@ -109,11 +109,11 @@
     <button class="btn quiet card-explode" type="button" data-explode aria-pressed="false">Разобрать</button>
   </div>
   <h3 class="card-title"><a href="product/vog25/">ВОГ-25</a></h3>
-  <div class="card-more" hidden><div><dt>Наличие</dt><dd data-field="stock">3 шт</dd></div><div><dt>Размер</dt><dd data-field="size">54.3 × 60.7 × 106.2 мм</dd></div><div><dt>Масса</dt><dd data-field="mass">53.3 г</dd></div><div><dt>Описание</dt><dd data-field="description">Многоразовая перезаряжаемая акустическая граната. Разборная, многие детали подходят к другим изделиям.</dd></div></div>
+  <div class="card-more" hidden><div><dt>Изготовление</dt><dd data-field="stock">печатаем под заказ</dd></div><div><dt>Размер</dt><dd data-field="size">54.3 × 60.7 × 106.2 мм</dd></div><div><dt>Масса</dt><dd data-field="mass">53.3 г</dd></div><div><dt>Описание</dt><dd data-field="description">Макет акустической гранаты: печатаем под заказ из PETG. Разборный, многие детали подходят к другим моделям.</dd></div></div>
   <div class="card-bottom">
     <div class="card-price" data-field="price">400 ₽</div>
     <button class="btn quiet" type="button" data-more aria-expanded="false" aria-label="Подробнее: ВОГ-25">Подробнее</button>
-    <button class="btn primary" type="button" data-add="вог-25">В корзину</button>
+    <button class="btn primary" type="button" data-add="вог-25">В заявку</button>
   </div>
 </article>
 <article class="product-card" style="--letters:6" data-product="пфм-1с">
@@ -125,11 +125,11 @@
     <button class="btn quiet card-explode" type="button" data-explode aria-pressed="false">Разобрать</button>
   </div>
   <h3 class="card-title"><a href="product/pfm1s/">ПФМ-1С</a></h3>
-  <div class="card-more" hidden><div><dt>Наличие</dt><dd data-field="stock">5 шт</dd></div><div><dt>Размер</dt><dd data-field="size">21.7 × 123.3 × 66.2 мм</dd></div><div><dt>Масса</dt><dd data-field="mass">72.44 г</dd></div><div><dt>Описание</dt><dd data-field="description">Многоразовая перезаряжаемая акустическая мина нажимного действия, работает на пистонах. Разборная, многие детали подходят к другим изделиям.</dd></div></div>
+  <div class="card-more" hidden><div><dt>Изготовление</dt><dd data-field="stock">печатаем под заказ</dd></div><div><dt>Размер</dt><dd data-field="size">21.7 × 123.3 × 66.2 мм</dd></div><div><dt>Масса</dt><dd data-field="mass">72.44 г</dd></div><div><dt>Описание</dt><dd data-field="description">Макет акустической мины нажимного действия: печатаем под заказ из PETG. Разборный, работает на пистонах, многие детали подходят к другим моделям.</dd></div></div>
   <div class="card-bottom">
     <div class="card-price" data-field="price">400 ₽</div>
     <button class="btn quiet" type="button" data-more aria-expanded="false" aria-label="Подробнее: ПФМ-1С">Подробнее</button>
-    <button class="btn primary" type="button" data-add="пфм-1с">В корзину</button>
+    <button class="btn primary" type="button" data-add="пфм-1с">В заявку</button>
   </div>
 </article>
     </div>
@@ -140,7 +140,7 @@
 <div class="order-modal" id="order-modal" hidden>
   <div class="order-backdrop" data-order-close></div>
   <div class="panel order-box" role="dialog" aria-modal="true" aria-labelledby="order-title">
-    <div class="order-head"><h2 id="order-title">Заказать изделие</h2><button class="round" type="button" data-order-close aria-label="Закрыть">✕</button></div>
+    <div class="order-head"><h2 id="order-title">Заявка на печать</h2><button class="round" type="button" data-order-close aria-label="Закрыть">✕</button></div>
     <form id="order-form" class="order-form">
       <label>Имя<input name="name" required autocomplete="name" placeholder="Как к вам обращаться"></label>
       <label>Телефон<input name="phone" required autocomplete="tel" placeholder="+7 900 000-00-00"></label>
@@ -159,19 +159,19 @@
       <input class="order-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" name="item">
       <input type="hidden" name="items">
-      <button class="btn primary wide" type="submit">Отправить заказ</button>
+      <button class="btn primary wide" type="submit">Отправить заявку</button>
       <p class="hint order-status" role="status"></p>
     </form>
   </div>
 </div>
 <script src="js/maps-config.js?v=2"></script>
-<script src="js/order.js?v=7"></script>
+<script src="js/order.js?v=8"></script>
 <footer class="site-footer"><div class="wrap">
-  <p>ОГЛУШАЮЩИЙ ВЗРЫВ · изделия для страйкбола</p>
+  <p>ОГЛУШАЮЩИЙ ВЗРЫВ · 3D-печать под заказ</p>
   <nav aria-label="Внизу страницы">
     <a data-shop href="index.html">Каталог</a><a href="/vizitka.html">Визитка</a><a href="contacts.html">Контакты</a><a href="privacy.html">Обработка данных</a>
   </nav>
 </div></footer>
-<script type="module" src="js/app.js?v=12"></script>
+<script type="module" src="js/app.js?v=15"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// Форма заказа: POST на Netlify Function → сообщение в личку Telegram.
+// Форма заявки на печать: POST на Netlify Function → сообщение в личку Telegram.
 // Расчёт доставки: публичный тарификатор Почты России (object=4030, Посылка).
 (function () {
   var ENDPOINT = 'https://oglu-order-api.netlify.app/.netlify/functions/order'
@@ -260,7 +260,7 @@
       var lines = window.OgluCart.linesText()
       if (lines && itemsField) itemsField.value = lines + ' — итого ' + window.OgluCart.money(window.OgluCart.total())
       else if (itemsField) itemsField.value = ''
-      if (itemField) itemField.value = lines ? 'Из корзины' : ''
+      if (itemField) itemField.value = lines ? 'Из заявки на печать' : ''
     } else {
       if (itemsField) itemsField.value = ''
       if (itemField) itemField.value = item || ''
@@ -310,9 +310,9 @@
         body: JSON.stringify(body),
       })
       var res = await r.json()
-      if (!r.ok || !res.ok) throw new Error('Не удалось отправить заказ')
+      if (!r.ok || !res.ok) throw new Error('Не удалось отправить заявку')
       if (body.items && window.OgluCart) window.OgluCart.clear()
-      status.textContent = 'Заказ отправлен! Скоро свяжемся с вами.'
+      status.textContent = 'Заявка отправлена! Скоро свяжемся с вами.'
       form.reset()
       estimate.hidden = true
       lastEstimate = ''
