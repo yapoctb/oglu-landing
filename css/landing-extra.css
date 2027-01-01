@@ -58,15 +58,16 @@
 /* Состав изделия на странице товара */
 .composition { padding-top: 0; padding-bottom: 48px }
 .composition .section-head { margin-bottom: 8px }
-.composition-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 0 }
-.composition-item { position: relative; aspect-ratio: 1; background: var(--panel); overflow: hidden }
-.composition-open { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 100%; padding: 16px; color: var(--ink); text-decoration: none; text-align: center }
-a.composition-open:hover { background: var(--surface) }
-.composition-stage { width: 100%; max-width: 108px; aspect-ratio: 1; flex: none; border-radius: 14px; background: var(--surface); overflow: hidden; display: block; position: relative }
+.composition-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 }
+.composition-item { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 20px; aspect-ratio: 1; background: var(--panel); overflow: hidden }
+.composition-stage { position: relative; width: 100%; max-width: 210px; aspect-ratio: 1; flex: none; border-radius: 32px; background: var(--surface); overflow: hidden; display: block }
 .composition-stage canvas.model { width: 100%; height: 100%; display: block }
-.composition-item strong { font-size: 14px; font-weight: 700; line-height: 1.25 }
-.composition-add { position: absolute; top: 10px; right: 10px; z-index: 2; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 24px; line-height: 1; display: grid; place-items: center; cursor: pointer }
-.composition-add:hover { transform: scale(1.08) }
+.composition-item strong { font-size: 16px; font-weight: 700; line-height: 1.25; text-align: center }
+/* Контур модели r=32, кнопка 44 (r=22) с отступом 10 ⇒ общий центр дуги (32, 32) */
+.composition-add { position: absolute; top: 10px; right: 10px; z-index: 3; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 26px; line-height: 1; display: grid; place-items: center; cursor: pointer }
+.composition-add:hover { background: var(--accent-hover); transform: scale(1.06) }
+.composition-open { position: absolute; inset: 0; z-index: 2; text-decoration: none }
+.composition-item:has(.composition-open:hover) .composition-stage { background: var(--line) }
 
 /* Концентрические скругления карточек и их кнопок:
    кнопка 44 px (r = 22), отступ 10 px ⇒ общий центр дуги карточки (32px, 32px) */

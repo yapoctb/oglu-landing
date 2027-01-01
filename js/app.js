@@ -257,13 +257,13 @@ async function renderComposition() {
       const name = PART_NAMES[key + ':' + p.part_key] || PART_NAMES[p.part_key] || p.part_key
       const color = /^#[0-9A-Fa-f]{6}$/.test(p.color_hex || '') ? p.color_hex : '#9aa3a8'
       const stage = tag
-        ? `<span class="composition-stage model-stage" data-detail="${tag}" data-color="${color}"><canvas class="model composition-model model-drag model-wait" aria-hidden="true"></canvas></span>`
+        ? `<span class="composition-stage model-stage" data-detail="${tag}" data-color="${color}">` +
+          `<canvas class="model composition-model model-drag model-wait" aria-hidden="true"></canvas>` +
+          `<button class="composition-add" type="button" data-add="${tag}" data-add-name="${name}" aria-label="Добавить ${name} в корзину">+</button></span>`
         : '<span class="composition-stage composition-empty"></span>'
-      const body = `<a class="composition-open" href="../../detail/${tag}/">${stage}<strong>${name}</strong></a>` +
-        `<button class="composition-add" type="button" data-add="${tag}" data-add-name="${name}" aria-label="Добавить ${name} в корзину">+</button>`
-      return tag
-        ? `<article class="composition-item">${body}</article>`
-        : `<article class="composition-item"><span class="composition-open">${stage}<strong>${name}</strong></span></article>`
+      const body = `${stage}<strong>${name}</strong>` +
+        (tag ? `<a class="composition-open" href="../../detail/${tag}/" aria-label="Открыть ${name}"></a>` : '')
+      return `<article class="composition-item">${body}</article>`
     }).join('')
     list.querySelectorAll('.model-stage').forEach(observe)
   } catch { count.textContent = '' }
