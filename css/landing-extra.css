@@ -7,6 +7,11 @@
 .hero-model .model-stage { position:absolute; inset:0; pointer-events:none }
 .viewer .model-stage { position:absolute; inset:40px 0 72px }
 .viewer .model-stage .model { position:absolute; inset:0 }
+/* Концентрические скругления блока просмотра и его кнопок:
+   кнопка 44 px (r = 22), отступ 10 px ⇒ общий центр дуги (32, 32) */
+.viewer.panel { border-radius: 32px }
+.viewer .viewer-controls { inset: auto 10px 10px auto; gap: 8px }
+.viewer .viewer-controls .btn { height: 44px; min-height: 44px; padding: 0 20px; border-radius: 22px }
 .card-view .model-stage { position:absolute; inset:-8px -8px calc(-1 * var(--bottom)) calc(-1 * var(--title)) }
 .model-stage[data-ready] canvas.model { visibility:visible }
 .menu-toggle { display:none }
