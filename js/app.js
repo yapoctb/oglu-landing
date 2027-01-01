@@ -228,6 +228,9 @@ const PART_NAMES = {
   striker: 'Ударник',
   'ргд-5:body': 'Тело РГД-5', 'рг-42:body': 'Тело РГ-42',
   'вог-17:body': 'Тело ВОГ-17', 'вог-25:body': 'Тело ВОГ-25',
+  'вог-17:lever': 'Скоба ВОГ-17 (рычаг)',
+  'пфм-1с:striker-tube': 'ТУМ ПФМ-1с',
+  'пфм-1с:safety-pin': 'Рама чеки ПФМ-1с',
 }
 const DETAIL_IDS = {
   'ргд-5:body': '46a08b97b2cc913a', 'рг-42:body': '59782a552b5e68e5',
@@ -238,7 +241,11 @@ const DETAIL_IDS = {
   ring: '6c5455a3ca50926a',
   'ргд-5:lever': '0a2ddd281a0dc2b8', 'рг-42:lever': 'fa0c3483807778d8',
   'вог-25:lever': '8ff3491680a846be',
-  'striker-tube': 'ac080815b0946d70', striker: '66051020148c2aa8',
+  'вог-17:lever': '8c23626ff65dd100',
+  'striker-tube': 'ac080815b0946d70',
+  'пфм-1с:striker-tube': '1a55c034e1e7ab6f',
+  'пфм-1с:safety-pin': 'b46e1fd0ac971727',
+  striker: '66051020148c2aa8',
 }
 async function renderComposition() {
   const root = document.querySelector('[data-composition]')
