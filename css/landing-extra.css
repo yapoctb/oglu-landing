@@ -71,7 +71,7 @@
 /* Контур модели r=32, кнопка 44 (r=22) с отступом 10 ⇒ общий центр дуги (32, 32) */
 .composition-add { position: absolute; top: 10px; right: 10px; z-index: 3; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 26px; line-height: 1; display: grid; place-items: center; cursor: pointer }
 .composition-add:hover { background: var(--accent-hover); transform: scale(1.06) }
-.composition-open { position: absolute; inset: 0; z-index: 2; text-decoration: none }
+.composition-open { position: absolute; inset: 0; z-index: 2; padding: 0; margin: 0; border: 0; text-decoration: none }
 .composition-item:has(.composition-open:hover) .composition-stage { background: var(--line) }
 
 /* Концентрические скругления карточек и их кнопок:
