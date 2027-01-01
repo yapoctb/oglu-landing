@@ -238,7 +238,6 @@ const DETAIL_IDS = {
   'пфм-1с:grably': 'e78e7cc6c0bea29f',
   bolt: '08982dc9607c602e', 'guide-tube': 'f847702ae169bf43',
   adapter: 'a19ce1329f429fd6', 'safety-pin': '659fb5c33fa42c64',
-  ring: '6c5455a3ca50926a',
   'ргд-5:lever': '0a2ddd281a0dc2b8', 'рг-42:lever': 'fa0c3483807778d8',
   'вог-25:lever': '8ff3491680a846be',
   'вог-17:lever': '8c23626ff65dd100',
@@ -257,7 +256,7 @@ async function renderComposition() {
   try {
     const brand = document.querySelector('.brand')
     const d = await (await fetch(new URL('data/shop.json', brand ? brand.href : location.href), { cache: 'no-store' })).json()
-    const parts = d.parts?.[key] || []
+    const parts = (d.parts?.[key] || []).filter((p) => DETAIL_IDS[key + ':' + p.part_key] || DETAIL_IDS[p.part_key])
     count.textContent = `${parts.length} деталей`
     list.innerHTML = parts.map((p, i) => {
       const tag = DETAIL_IDS[key + ':' + p.part_key] || DETAIL_IDS[p.part_key] || ''
