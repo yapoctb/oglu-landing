@@ -140,13 +140,13 @@ textarea { resize: vertical }
 .tabs button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent) }
 .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(286px, 100%), 1fr)); gap: 16px }
 /* Подпись идёт вдоль левого края, модель справа от неё, кнопки снизу: ничего не накладывается. */
-.product-card { --title: 52px; --bottom: 64px; position: relative; aspect-ratio: 3 / 4; border-radius: 24px; background: var(--panel); overflow: hidden; container-type: inline-size }
+.product-card { --title: 60px; --bottom: 64px; position: relative; aspect-ratio: 3 / 4; border-radius: 24px; background: var(--panel); overflow: hidden; container-type: inline-size }
 .product-card:empty { opacity: .6 }
 .card-view { position: absolute; inset: 8px 8px var(--bottom) var(--title) }
 .card-title { position: absolute; inset: 14px auto var(--bottom) 0; display: grid; place-items: center; width: var(--title); font-size: 1px; line-height: 1; letter-spacing: 0 }
 /* Размер подписи: чтобы название любой длины уместилось в высоту карточки. */
 .card-title, .card-title a { writing-mode: vertical-rl; white-space: nowrap; text-overflow: ellipsis; font-weight: 800 }
-.card-title { font-size: clamp(14px, (133cqw - 90px) / var(--letters) / .76, 34px) }
+.card-title { font-size: clamp(14px, (133cqw - 98px) / var(--letters) / .76, 34px) }
 .card-title a::after { content: ''; position: absolute; inset: -14px -100cqw calc(-1 * var(--bottom)) 0 }
 .product-card:has(.card-title a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px }
 .card-title a:focus-visible { outline: none }
@@ -277,7 +277,7 @@ body, .site-header, .panel, .product-card, .contact-card, .auth-card, .order-car
   .hero-model { inset: 260px 0 0 }
   .section { padding-bottom: 48px }
   .product-card { aspect-ratio: 1 }
-  .card-title { font-size: clamp(14px, (100cqw - 90px) / var(--letters) / .76, 30px) }
+  .card-title { font-size: clamp(14px, (100cqw - 98px) / var(--letters) / .76, 30px) }
   .panel, .order-card { padding: 18px }
   .auth-card { padding: 24px 20px }
   .cart-list li { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 10px 12px }
