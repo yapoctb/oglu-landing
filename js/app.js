@@ -269,6 +269,46 @@ async function renderComposition() {
   } catch { count.textContent = '' }
 }
 
+const PRODUCT_NAMES = {
+  'ргд-5': 'РГД-5', 'рг-42': 'РГ-42', 'вог-17': 'ВОГ-17',
+  'вог-25': 'ВОГ-25', 'пфм-1с': 'ПФМ-1С',
+}
+const PRODUCT_SLUGS = {
+  'ргд-5': 'rgd5', 'рг-42': 'rg42', 'вог-17': 'vog17',
+  'вог-25': 'vog25', 'пфм-1с': 'pfm1s',
+}
+async function renderUsedIn() {
+  const root = document.querySelector('[data-used-in]')
+  if (!root) return
+  const id = document.querySelector('.product-layout')?.dataset.detailPage?.toLowerCase()
+  const list = root.querySelector('[data-used-in-list]')
+  const count = root.querySelector('[data-used-in-count]')
+  if (!id || !list) return
+  try {
+    const brand = document.querySelector('.brand')
+    const d = await (await fetch(new URL('data/shop.json', brand ? brand.href : location.href), { cache: 'no-store' })).json()
+    const keys = Object.keys(d.parts || {}).filter((key) =>
+      (d.parts[key] || []).some((p) =>
+        (DETAIL_IDS[key + ':' + p.part_key] || DETAIL_IDS[p.part_key] || '').toLowerCase() === id))
+    const n = keys.length
+    count.textContent = n
+      ? `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'изделие' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'изделия' : 'изделий'}`
+      : 'Не входит в изделия'
+    list.innerHTML = keys.map((key) => {
+      const name = PRODUCT_NAMES[key] || key
+      const slug = PRODUCT_SLUGS[key] || ''
+      return `<article class="composition-item">` +
+        `<span class="composition-stage model-stage" data-id="${key}" data-wide>` +
+        `<canvas class="model composition-model model-drag model-wait" aria-hidden="true"></canvas>` +
+        `<button class="composition-add" type="button" data-add="${key}" data-add-name="${name}" aria-label="Добавить ${name} в корзину">+</button></span>` +
+        `<strong>${name}</strong>` +
+        (slug ? `<a class="composition-open" href="../../product/${slug}/" aria-label="Открыть ${name}"></a>` : '') +
+        `</article>`
+    }).join('')
+    list.querySelectorAll('.model-stage').forEach(observe)
+  } catch { count.textContent = '' }
+}
+
 // Данные из копии + живой Google-таблицы «БД».
 loadShopData().then(({ products, details, sets, source }) => {
   window.__shopData = { products, details, sets }
@@ -279,4 +319,5 @@ loadShopData().then(({ products, details, sets, source }) => {
   if (active === 'details') renderDetails()
   if (active === 'sets') renderSets()
   renderComposition()
+  renderUsedIn()
 })
