@@ -230,7 +230,7 @@ const PART_NAMES = {
   'вог-17:body': 'Тело ВОГ-17', 'вог-25:body': 'Тело ВОГ-25',
   'вог-17:lever': 'Скоба ВОГ-17 (рычаг)',
   'пфм-1с:striker-tube': 'ТУМ ПФМ-1с',
-  'пфм-1с:safety-pin': 'Рама чеки ПФМ-1с',
+  'пфм-1с:ring': 'Рама чеки ПФМ-1с',
 }
 const DETAIL_IDS = {
   'ргд-5:body': '46a08b97b2cc913a', 'рг-42:body': '59782a552b5e68e5',
@@ -244,7 +244,7 @@ const DETAIL_IDS = {
   'вог-17:lever': '8c23626ff65dd100',
   'striker-tube': 'ac080815b0946d70',
   'пфм-1с:striker-tube': '1a55c034e1e7ab6f',
-  'пфм-1с:safety-pin': 'b46e1fd0ac971727',
+  'пфм-1с:ring': 'b46e1fd0ac971727',
   striker: '66051020148c2aa8',
 }
 async function renderComposition() {
